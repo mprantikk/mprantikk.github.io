@@ -70,6 +70,18 @@ dialog::backdrop{background:rgba(10,20,15,.6)}
 .menu h3{font-size:20px;padding:12px 16px;background:var(--green);color:#f6efe0}
 .menu ol{margin:0;padding:6px 16px 10px 40px}
 .menu li{padding:8px 0;border-bottom:1px dotted var(--line)}.menu li:last-child{border:0}
+.fm{margin:18px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fm-h{background:var(--red);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.fm-h h3{font-size:20px}.fm-h small{opacity:.9;font-size:13px}
+.fm-cats{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.fm-cats button{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.fm-cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fm-sec{padding:4px 16px 10px}.fm-sec h4{margin:12px 0 4px;font-size:15px;color:var(--red);font-weight:600}
+.fm-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:15px}
+.fm-row:last-child{border:0}.fm-row b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fm-foot{font-size:13px;color:var(--mute);padding:10px 16px 14px;border-top:1px solid var(--line)}
+.fm-foot a{color:inherit}
+.mbadge{display:inline-block;margin-left:6px;font-size:12px;background:var(--chip);border-radius:99px;padding:1px 8px;color:var(--ink);vertical-align:1px}
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
 .act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;text-decoration:none;font-weight:600;padding:0 14px;text-align:center}
 .a1{background:var(--red);color:#fff}.a2{background:var(--tur);color:#1c1a16}.a3{background:var(--chip);color:var(--ink)}
@@ -107,12 +119,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   <div class="grid" id="grid"></div>
 </main>
 
-<footer>Prices are approximate per person and dishes are each place's best-known orders, gathered from Dhaka food press and travel guides; menus and branches change, so tap <b>Full menu</b> for the current list. Photos open the restaurant's real images on Google.</footer>
+<footer>Prices are approximate per person and dishes are each place's best-known orders, gathered from Dhaka food press and travel guides; in-portal menus come from each restaurant's foodpanda listing (checked Nov 2026) and use delivery prices. Photos open the restaurant's real images on Google.</footer>
 
 <dialog id="dlg" aria-labelledby="dName"></dialog>
 
+<script src="menus.js"></script>
 <script>
 {
+const MENUS=window.MENUS||{};
 const C={
  bengali:{n:"Bengali",c:["#e9b44c","#c4512b","#7a9a3a"]},
  biryani:{n:"Biryani & Mughlai",c:["#f0c94a","#a8452a","#e8e0c8"]},
@@ -144,7 +158,7 @@ const R=[
 ["Takumi","japanese","Gulshan",3,"Homely Japanese cooking with dishes you rarely see elsewhere in Dhaka.",["Home-style set meals","Donburi","Udon"]],
 ["Laughing Buddha","thai","Gulshan",2,"Traditional Thai plus the spicier, lesser-known food of northern Thailand.",["Northern Thai curries","Chicken & prawn pad thai","Coconut seafood soup"]],
 ["Real Thai","thai","Gulshan",3,"Flavourful, beautifully presented Thai, on the pricier side.",["Tom yum","Green curry","Pad thai"]],
-["Pan Tao","thai","Gulshan",3,"Authentic Thai led by a Thailand-born head chef with 27 years in kitchens.",["Tom yum","Som tam","Massaman curry"]],
+["Pan Tao","thai","Banani",3,"Authentic Thai led by a Thailand-born head chef with 27 years in kitchens.",["Tom yum","Som tam","Massaman curry"]],
 ["Thai Emerald","thai","Gulshan",2,"Long-standing Gulshan 1 Thai house on Road 2.",["Thai soup","Fried rice","Basil chicken"]],
 ["Bunka","asian","Gulshan",3,"Oriental all-you-can-eat with a charming setting.",["All-you-can-eat oriental","Sushi","Grill"]],
 ["Hebaang","asian","Gulshan",2,"Experimental Asian with a deshi twist to suit Bengali taste buds.",["Asian fusion bowls","Dumplings","Noodles"]],
@@ -252,7 +266,7 @@ function render(){
   $("#count").textContent=`${list.length} place${list.length===1?"":"s"}`;
   $("#grid").innerHTML=list.length?list.map(r=>`<button class="card" data-id="${r.id}">
     <div class="cover">${plate(r,320,150)}<span class="price">${P[r.p]}</span>${fav.has(r.name)?'<span class="heart">♥</span>':""}</div>
-    <div class="body"><h3>${esc(r.name)}</h3><div class="meta">${esc(C[r.cu].n)} · ${esc(r.area)}</div>
+    <div class="body"><h3>${esc(r.name)}</h3><div class="meta">${esc(C[r.cu].n)} · ${esc(r.area)}${MENUS[r.name]?'<span class="mbadge">Menu</span>':""}</div>
     <div class="dish"><b>Order:</b> ${esc(r.dishes[0])}</div></div></button>`).join("")
     :`<div class="empty">No places match. Try another cuisine or clear the search.</div>`;
 }
@@ -260,20 +274,29 @@ function render(){
 function g(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
 function open(id){
   const r=R[id],n=r.name.replace(/\s*\(.*\)/,""),loc=n+" restaurant "+r.area+" Dhaka";
-  const d=$("#dlg");
+  const d=$("#dlg"),m=MENUS[r.name];
   d.innerHTML=`<div class="d-cover">${plate(r,680,200)}<button class="close" aria-label="Close">×</button></div>
   <div class="d-body"><h2 id="dName">${esc(r.name)}</h2>
   <div class="tags"><span class="tag">${esc(C[r.cu].n)}</span><span class="tag">${esc(r.area)}</span><span class="tag">${P[r.p]} per person</span></div>
   <p>${esc(r.blurb)}</p>
   <div class="menu"><h3>What to order</h3><ol>${r.dishes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+  ${m?`<div class="fm" id="fullMenu"><div class="fm-h"><h3>Menu</h3><small>${esc(m.branch)} branch · ${m.sec.reduce((a,x)=>a+x[1].length,0)} items</small></div>
+   <div class="fm-cats">${["All",...m.sec.map(x=>x[0])].map((c,i)=>`<button data-c="${i-1}" aria-pressed="${i===0}">${esc(c)}</button>`).join("")}</div>
+   ${m.sec.map(([c,items],i)=>`<div class="fm-sec" data-i="${i}"><h4>${esc(c)}</h4>${items.map(([n,pr])=>`<div class="fm-row"><span>${esc(n)}</span><b>${esc(pr)}</b></div>`).join("")}</div>`).join("")}
+   <div class="fm-foot">From the restaurant's <a href="${esc(m.src)}" target="_blank" rel="noopener">foodpanda listing</a>, checked Nov 2026. Delivery prices; dine-in can differ.</div></div>`
+  :`<div class="fm"><div class="fm-h"><h3>Menu</h3></div><div class="fm-foot">I couldn't find an online menu for this place yet. Use "Find menu on Google" below, or send a photo of the menu to have it added.</div></div>`}
   <div class="actions">
    <a class="act a1" target="_blank" rel="noopener" href="${g(loc+" interior ambience")}&tbm=isch">Ambience photos</a>
-   <a class="act a2" target="_blank" rel="noopener" href="${g(loc+" menu")}">Full menu</a>
+   ${m?`<a class="act a2" href="#" id="toMenu">See menu</a>`:`<a class="act a2" target="_blank" rel="noopener" href="${g(loc+" menu")}">Find menu on Google</a>`}
    <a class="act a3" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc)}">Map, reviews &amp; photos</a>
   </div>
   <button class="save" id="saveBtn">${fav.has(r.name)?"♥ Saved — tap to remove":"♡ Save to my list"}</button>
-  <p class="note">Photos and full menus open on Google in a new tab, so you always see the restaurant's latest pictures and prices.</p></div>`;
+  <p class="note">Ambience photos and the map open on Google in a new tab, so you always see the latest pictures.</p></div>`;
   d.querySelector(".close").onclick=()=>d.close();
+  const tm=$("#toMenu");if(tm)tm.onclick=e=>{e.preventDefault();$("#fullMenu").scrollIntoView({behavior:"smooth",block:"start"})};
+  const cats=d.querySelector(".fm-cats");if(cats)cats.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    cats.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    d.querySelectorAll(".fm-sec").forEach(sc=>sc.hidden=b.dataset.c!=="-1"&&sc.dataset.i!==b.dataset.c)};
   $("#saveBtn").onclick=()=>{fav.has(r.name)?fav.delete(r.name):fav.add(r.name);saveFav();open(id);render()};
   if(!d.open)d.showModal();
 }
