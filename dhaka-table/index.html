@@ -138,7 +138,7 @@ const C={
  indian:{n:"Indian",c:["#e07a1f","#9c2f1f","#f3d9a4"]},
  turkish:{n:"Turkish & Middle Eastern",c:["#c2502f","#e8d6a8","#6f8f3a"]},
  korean:{n:"Korean",c:["#cf3b2d","#f1e9da","#2f5b8a"]},
- grill:{n:"Grill & Contemporary",c:["#6b3a2a","#e8a63b","#2c2c2c"]}
+ grill:{n:"Fine Dining & Grill",c:["#6b3a2a","#e8a63b","#2c2c2c"]}
 };
 const R=[
 ["Kasturi","bengali","Dhanmondi",2,"One of the city's best for Bengali cuisine, bringing back rare home dishes year-round.",["Khuder bhaat","Chui pitha","Duck curry (all year)","Bhorta platter"]],
@@ -199,7 +199,13 @@ const R=[
 ["Sajna","indian","Banani",3,"One of Dhaka's longest-running Indian restaurants, with North and South Indian dishes and a lunch buffet.",["Masala dosa","Mutton rogan josh","Dal makhani"]],
 ["Kareem's Dhaka","indian","Banani",3,"Dhaka branch of the Indian Mughlai franchise, opened in Banani 11; known for lightly spiced dishes.",["Paneer tikka","Mutton dum biryani","Butter chicken"]],
 ["Tarka","indian","Banani",3,"Banani Indian that grew from a casual neighbourhood spot into fine dining, from dosas to thalis.",["Dahi fuchka","Beef Punjabi","Chicken tikka masala","Shahi tukra"]],
-["Divyaanssh","indian","Banani",2,"Banani 11 spot for Indian street food that's rare in Dhaka: vada pav, pani puri, chole bhature.",["Vada pav","Pani puri","Kashmiri chicken curry"]]
+["Divyaanssh","indian","Banani",2,"Banani 11 spot for Indian street food that's rare in Dhaka: vada pav, pani puri, chole bhature.",["Vada pav","Pani puri","Kashmiri chicken curry"]],
+["Oro","grill","Gulshan",4,"Gulshan Avenue fine dining with a seasonal European-leaning menu: bone marrow, scallops, Chilean sea bass and octopus.",["Bone marrow","Slow-cooked rib","Shrimp paella"]],
+["Epi","grill","Gulshan",4,"Modern American bistro perched high above Gulshan Avenue, with botanical decor and city views.",["Piri piri squid","Steak","Seasonal soup"]],
+["RITZ by Seeds & Scions","grill","Gulshan",4,"Seventh-floor Gulshan 2 dining room for steaks, lobster and Mediterranean plates.",["Tomahawk steak","Lobster thermidor","Beef carpaccio"]],
+["The Garden Kitchen","grill","Banani",4,"Sheraton Dhaka's 14th-floor buffet restaurant, with an alfresco terrace and one of the city's biggest spreads.",["Weekend gourmet buffet","Lobster & prime rib","Dessert station"]],
+["Konami","japanese","Gulshan",4,"Gulshan 1 Japanese with a teppanyaki show kitchen, sushi bar and private rooms.",["Ebi tempura","Aburi salmon roll","Beef teppanyaki"]],
+["Woodhouse Grill","grill","Gulshan",4,"Texas-style steakhouse, now on Gulshan Avenue as well as Banani; dry-aged cuts, brisket and big platters.",["Ribeye","Smoked brisket","Mixed grill platter"]]
 ].map(([name,cu,area,p,blurb,dishes],i)=>({id:i,name,cu,area,p,blurb,dishes}));
 
 const $=s=>document.querySelector(s);

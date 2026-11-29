@@ -176,3 +176,18 @@ Object.assign(window.MENUS,{
  ["Curries",[["Dal Makhani","Tk 500"],["Chola Masala","Tk 500"],["Veg Jhalfrazi","Tk 500"],["Chicken Kofta","Tk 600"],["Veg Navratan Curry","Tk 600"],["Butter Paneer","Tk 700"],["Malai Paneer Kofta","Tk 700"],["Butter Chicken","Tk 700"],["Chilli Chicken","Tk 700"],["Kadhai Paneer","Tk 800"],["Kashmiri Chicken Curry","Tk 800"]]],
  ["Rice & platters",[["Steam Rice","Tk 350"],["Jeera Rice","Tk 400"],["Chicken Polao","Tk 500"],["Vegetable Platter","Tk 500"],["Non Veg Platter","Tk 500"],["Subz Dum Biryani","Tk 600"],["Paneer Biryani","Tk 600"]]]]}
 });
+
+/* ---- Fine-dining additions, 29 Nov 2026 ---- */
+Object.assign(window.MENUS,{
+"RITZ by Seeds & Scions":{src:"https://foodpanda.com.bd/restaurant/q6zp/ritz-by-seeds-and-scions",branch:"Elegant Square, Gulshan 2",sec:[
+ ["Starters, soup & salad",[["Fries with Truffle","Tk 300"],["Thai Thick Soup","Tk 650"],["French Onion Soup","Tk 800"],["Ebi Tempura","Tk 999"],["Mango Avocado Salad","Tk 1,100"],["Tagliata di Manzo","Tk 1,250"]]],
+ ["Mains",[["Seafood Cannelloni","Tk 1,050"],["Fish & Chips","Tk 1,050"],["Chicken Francese","Tk 1,150"],["Peri Peri Chicken","Tk 1,180"],["Beef Lasagna","Tk 1,250"],["Kebab Koobideh","Tk 1,600"],["Mutton Shank","Tk 1,900"],["Ribeye Steak","Tk 2,250"],["Lobster Thermidor with Spaghetti","Tk 2,550"]]],
+ ["Dessert & drinks",[["Espresso","Tk 200"],["Cappuccino","Tk 350"],["Lemon Iced Tea","Tk 350"],["Chocolate Brownies","Tk 500"],["Oreo Milkshake","Tk 500"],["Watermelon Mojito","Tk 550"],["Coconut Mousse","Tk 650"],["Salted Caramel Freddo","Tk 850"]]]]},
+"Konami":{src:"https://www.foodpanda.com.bd/restaurant/il4r/konami-at-home",branch:"Konami At Home, Gulshan 1",note:"Menu from Konami's own delivery kitchen; the restaurant also has teppanyaki and live-cooking dishes not listed here.",sec:[
+ ["Small plates",[["Edamame","Tk 800"],["Crispy Tofu Salad","Tk 800"],["Chicken Karaage","Tk 800"],["Kani Tobiko Salad","Tk 1,000"],["Beef Dumplings","Tk 1,000"],["Ebi Tempura","Tk 1,400"]]],
+ ["Sushi & sashimi",[["Cuttlefish Nigiri","Tk 700"],["Prawn Nigiri","Tk 900"],["Crispy Ebi Roll","Tk 1,100"],["Salmon Avocado Roll","Tk 1,300"],["Aburi Salmon Roll","Tk 1,500"],["Salmon Nigiri","Tk 1,500"],["Unagi Nigiri","Tk 1,800"],["Seared Salmon & Scallop Nigiri","Tk 1,900"],["Maguro Sashimi","Tk 2,100"],["Hamachi Sashimi","Tk 2,400"],["Moriawase Sashimi","Tk 2,600"]]],
+ ["Set meals",[["Charred Salmon Head Set","Tk 1,300"],["Vegetarian Itame Set","Tk 1,600"],["Chicken Katsu Set","Tk 1,700"],["King Mackerel Teriyaki Set","Tk 1,900"],["Roast Chicken Set","Tk 2,400"],["Premium Beef Teppanyaki Set","Tk 2,900"]]]]},
+"Woodhouse Grill":{kind:"guide",srcType:"press",srcName:"Dhaka Tribune review",checked:"Sep 2024",src:"https://www.dhakatribune.com/business/359897/woodhouse-grill-serving-some-scrumptious-steaks",branch:"Gulshan Avenue & Banani",sec:[["Price guide",[["Menu items, from sides to the largest platters","Tk 385 – 12,000"]]]]},
+"The Garden Kitchen":{kind:"guide",srcType:"press",srcName:"The Bangladesh Monitor",checked:"Sep 2024",src:"https://www.bangladeshmonitor.com.bd/hotel-pdf/weekend-gourmet-nights-at-sheraton-dhaka-3",branch:"Sheraton Dhaka, 14th floor",note:"Buffet prices change with themed nights and festivals; drinks are extra.",sec:[["Price guide",[["Weekend gourmet buffet dinner (Thu & Fri), per person","Tk 8,950 net"]]]]},
+"Epi":{kind:"guide",srcType:"press",srcName:"Restaurant Guru listing",checked:"2026",src:"https://restaurantguru.com/EPI-Dhaka",branch:"Plot 118, Gulshan Avenue",note:"Booking advised; each guest must order at least one course; smart casual dress.",sec:[["Price guide",[["Per person","about Tk 2,000+"]]]]}
+});
