@@ -153,3 +153,26 @@ Object.assign(window.MENUS,{
  ["Bread, tea & dessert",[["Ring Paratha","Tk 70"],["Luchi","Tk 80"],["Milk Tea","Tk 90"],["Masala Tea","Tk 120"],["Lounge Special Kulfi","Tk 210"],["Borhani","Tk 220"],["Coconut Pudding","Tk 250"]]]]}
 });
 window.MENUS["Khazana"].note="Khazana's own website lists its dishes but not prices, so prices here are from foodpanda.";
+
+/* ---- Indian additions, 29 Nov 2026 ---- */
+Object.assign(window.MENUS,{
+"Sajna":{src:"https://foodpanda.com.bd/restaurant/aqqe/sajna-restaurant",branch:"Banani, Road 11",sec:[
+ ["South Indian & snacks",[["Masala Dosa","Tk 350"],["Idly","Tk 430"],["Green Salad","Tk 510"],["Fried Peanut","Tk 750"],["Vegetable Pakora","Tk 760"],["Chili Paneer","Tk 960"],["Crispy Noodle Soup","Tk 990"]]],
+ ["Kebabs & curries",[["Dal Makhani","Tk 730"],["Kashmiri Alur Dum","Tk 830"],["Matar Paneer","Tk 930"],["Chicken Tikka Kebab","Tk 1,090"],["Pomfret Fish Masala","Tk 1,090"],["Prawn Masala","Tk 1,090"],["Chicken Masala","Tk 1,130"],["Fish Tikka Kebab","Tk 1,160"],["Beef Bhuna","Tk 1,190"],["Mutton Rogan Josh","Tk 1,210"]]],
+ ["Bread, rice & dessert",[["Plain Paratha","Tk 120"],["Butter Naan","Tk 130"],["Gulab Jamun","Tk 270"],["Mango Lassi","Tk 300"],["Plain Polao","Tk 540"],["Matar Polao","Tk 690"]]]]},
+"Tarka":{src:"https://www.foodpanda.com.bd/restaurant/s5ww/tarka",branch:"Banani, Road 12",sec:[
+ ["Chaat, dosa & starters",[["Mixed Vegetable Salad","Tk 250"],["Plain Dosa","Tk 450"],["Chicken Roll","Tk 450"],["Dahi Fuchka","Tk 500"],["Chicken Lollipop","Tk 630"]]],
+ ["Kebabs",[["Chicken Andhra Tikka","Tk 680"],["Fish Irani Kebab","Tk 699"],["Hara Bhara Kebab (veg)","Tk 750"],["Beef Sheek Kebab","Tk 1,299"],["Mutton Galoti Kebab","Tk 1,350"],["Mixed Tandoori Platter","Tk 2,500"]]],
+ ["Curries",[["Dal Makhani","Tk 620"],["Fish Anarkali","Tk 800"],["Paneer Butter Masala","Tk 899"],["Chicken Tikka Masala","Tk 899"],["Beef Punjabi","Tk 1,450"],["Mutton Kassha Masala","Tk 1,450"]]],
+ ["Rice, bread & dessert",[["Plain Naan","Tk 110"],["Shahi Tukra","Tk 250"],["Quick Meal Alu Paratha Box","Tk 450"],["Jafrani Polao","Tk 599"],["Chicken Lucknawi Biryani","Tk 1,499"]]]]},
+"Kareem's Dhaka":{src:"https://www.foodpanda.com.bd/restaurant/c2cv/kareems-dhaka",branch:"Banani 11, Level 5",sec:[
+ ["Shorba, salad & breads",[["Tandoori Roti","Tk 115"],["Butter Garlic Naan","Tk 150"],["Green Salad","Tk 175"],["Mixed Vegetable Raita","Tk 195"],["Tamatar Dhania Shorba","Tk 355"],["Chicken Yakhni Shorba","Tk 395"]]],
+ ["Kebabs",[["Tandoori Chicken","Tk 595"],["Chicken Malai Kabab","Tk 795"],["Prawn Tandoori","Tk 895"]]],
+ ["Curries",[["Dal Tadka","Tk 455"],["Paneer Makhanwala","Tk 825"],["Kareem's Special Butter Chicken","Tk 875"],["Chicken Mussallam","Tk 1,095"],["Clova Prawn","Tk 1,100"],["Mutton Karachi","Tk 1,295"],["Mutton Ghee Gosht","Tk 1,295"]]],
+ ["Rice & biryani",[["Steamed Rice","Tk 255"],["Matar Polao","Tk 295"],["Subz Dum Biryani","Tk 555"],["Kareem's Special Mutton Dum Biryani","Tk 995"]]]]},
+"Divyaanssh":{src:"https://www.foodpanda.com.bd/restaurant/iw98/divyaanssh",branch:"Banani, Road 11",note:"The delivery menu leaves out most of the street food (vada pav, pani puri, chole bhature) that the restaurant is known for when you dine in.",sec:[
+ ["Chaat & starters",[["Papri Chaat","Tk 300"],["Tikka Chaat","Tk 300"],["Paneer 65","Tk 700"]]],
+ ["Breads",[["Butter Roti","Tk 100"],["Garlic Laccha Paratha","Tk 100"],["Alu Paratha","Tk 120"],["Butter Naan","Tk 120"],["Aloo Kulcha","Tk 140"]]],
+ ["Curries",[["Dal Makhani","Tk 500"],["Chola Masala","Tk 500"],["Veg Jhalfrazi","Tk 500"],["Chicken Kofta","Tk 600"],["Veg Navratan Curry","Tk 600"],["Butter Paneer","Tk 700"],["Malai Paneer Kofta","Tk 700"],["Butter Chicken","Tk 700"],["Chilli Chicken","Tk 700"],["Kadhai Paneer","Tk 800"],["Kashmiri Chicken Curry","Tk 800"]]],
+ ["Rice & platters",[["Steam Rice","Tk 350"],["Jeera Rice","Tk 400"],["Chicken Polao","Tk 500"],["Vegetable Platter","Tk 500"],["Non Veg Platter","Tk 500"],["Subz Dum Biryani","Tk 600"],["Paneer Biryani","Tk 600"]]]]}
+});
