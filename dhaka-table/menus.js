@@ -78,3 +78,78 @@ window.MENUS={
  ["Mains",[["Chicken Shwarma Wrap","Tk 300"],["Broasted Chicken Meal","Tk 385"],["Tandoori Chicken Pasta","Tk 480"],["Naga Pasta","Tk 520"],["Grilled Chicken Rice Bowl","Tk 540"],["Seafood Rice Bowl","Tk 570"],["BBQ Chicken Drumstick Meal","Tk 570"],["Roasted Chicken Meal","Tk 595"],["Special Chicken Pizza Sandwich","Tk 620"],["Barcode Special Chicken Pizza","from Tk 680"],["Lebanese Chicken Meal","Tk 760"]]],
  ["Drinks",[["Virgin Mojito","Tk 155"],["Lemonade","Tk 155"],["Mint Lemon","Tk 175"],["Cold Coffee","Tk 220"]]]]}
 };
+
+/* ---- Added 29 Nov 2026. srcType: website | press | foodpanda. kind: full | partial | guide ---- */
+const TBS="https://www.tbsnews.net/",DT="https://www.dhakatribune.com/";
+Object.assign(window.MENUS,{
+"Takumi":{src:FP+"w7rg/japanese-restaurant-takumi",branch:"Gulshan 2, Road 113/A",sec:[
+ ["Appetizers",[["Nasu no Nibitashi","Tk 650"],["Edamame","Tk 715"],["Dashimaki Tamago","Tk 845"],["Takoyaki","Tk 845"],["Gyoza","Tk 975"]]],
+ ["Sushi rolls",[["Karaage Roll","Tk 1,280"],["Fried Roll","Tk 1,280"],["California Roll","Tk 1,390"],["Spicy Salmon Roll","Tk 1,390"]]],
+ ["Ramen, udon & yakisoba",[["Chicken Udon","Tk 975"],["Yakisoba (beef)","Tk 1,000"],["Normal Shoyu Ramen","Tk 1,150"],["Normal Maze Soba","Tk 1,150"],["Beef Udon","Tk 1,170"],["Yakisoba (seafood)","Tk 1,190"],["Tantan Men","Tk 1,300"],["Tempura Udon","Tk 1,300"]]],
+ ["Rice, bento & mains",[["Fried Rice","Tk 845"],["Chicken Nanban","Tk 975"],["Karaage","Tk 975"],["Tendon Rice Bowl","Tk 1,090"],["Karaage Bento","Tk 1,170"],["Teriyaki Chicken Bento","Tk 1,170"],["Yakiniku Set","Tk 1,190"],["Okonomiyaki","Tk 1,300"]]],
+ ["Dessert",[["Kuromitsu Shiratama Kinako","Tk 450"]]]]},
+"Laughing Buddha":{kind:"partial",srcType:"press",srcName:"The Business Standard review",checked:"Aug 2020",src:TBS+"node/116431",branch:"Gulshan",note:"Prices quoted in a 2020 review, plus VAT. Expect them to be higher now.",sec:[
+ ["Dishes reviewed",[["Deep-fried morning glory, house sauce","Tk 575"],["White tom yum chicken noodle soup, prawn ball","Tk 795"],["Seafood claypot with glass noodles","Tk 995"],["Chef's special lobster in chilli paste","Tk 1,895"]]]]},
+"Pizza da Wali":{kind:"guide",srcType:"press",srcName:"Dhaka Tribune review",checked:"Jun 2023",src:DT+"business/285598/this-authentic-italian-restaurant-is-dhaka%E2%80%99s-best",branch:"Gulshan 2",note:"No published menu. Seats only 24 guests per lunch or dinner, so book ahead.",sec:[["Price guide",[["A meal, per person","Tk 500 – 1,000"]]]]},
+"Manzo":{kind:"guide",srcType:"press",srcName:"Dhaka Tribune review",checked:"2023",src:DT+"business/283884/manzo-magnificent-fine-dining-at-dhaka%E2%80%99s-newest",branch:"Gulshan Avenue",note:"The menu changes with the seasons.",sec:[["Price guide",[["Dishes on the summer menu","Tk 650 – 1,400"]]]]},
+"Hebaang":{kind:"guide",srcType:"press",srcName:"The Financial Express",checked:"2026",src:"https://thefinancialexpress.com.bd/lifestyle/ethnic-kitchens-win-over-dhakas-heart",branch:"Shewrapara, Mirpur",sec:[["Price guide",[["Rozela tea","Tk 30"],["Most curries and vegetable dishes","Tk 120 – 450"]]]]},
+"Kasturi":{kind:"guide",srcType:"press",srcName:"The Bangladesh Monitor",checked:"",src:"https://www.bangladeshmonitor.com.bd/hotel-and-restaurant-details/hotel-kasturi-still-reigns-over-authentic-bangladeshi-cuisine",branch:"Dhanmondi",note:"The menu changes every day.",sec:[["Price guide",[["Dishes","Tk 70 – 470"]]]]},
+"Grill on the Skyline":{kind:"guide",srcType:"press",srcName:"UNB rooftop guide",checked:"",src:"https://unb.com.bd/category/lifestyle/best-instagrammable-rooftop-restaurants-at-gulshan-in-dhaka/97438",branch:"Regency Hotel rooftop",sec:[["Price guide",[["Single course with drinks, per person","Tk 1,000 – 1,500"]]]]},
+"Bunka":{kind:"guide",srcType:"press",srcName:"Onevasco Dhaka restaurant guide",checked:"",src:"https://blog.onevasco.com/restaurants/bangladesh",branch:"Six Seasons Hotel, Gulshan 2",note:"Over 100 Chinese, Korean, Japanese and Thai items on the buffet, plus an à la carte menu.",sec:[["Price guide",[["All-you-can-eat, per person","Tk 7,500 – 8,400"]]]]},
+"Santoor":{kind:"guide",srcType:"press",srcName:"Onevasco Dhaka restaurant guide",checked:"",src:"https://blog.onevasco.com/restaurants/bangladesh",branch:"Hamid Tower, Gulshan",sec:[["Price guide",[["A meal, per person","Tk 800 – 1,500"]]]]},
+"The Atrium":{kind:"guide",srcType:"press",srcName:"Onevasco Dhaka restaurant guide",checked:"",src:"https://blog.onevasco.com/restaurants/bangladesh",branch:"Baridhara",sec:[["Price guide",[["A meal, per person","Tk 1,000 – 1,500"]]]]},
+"Biancaffé":{src:FP+"q51d/biancaffe-gulshan",branch:"Gulshan Avenue",sec:[
+ ["Breakfast & brunch",[["Eggs Benedict","Tk 850"],["Protein Breakfast","Tk 1,000"],["English Breakfast","Tk 1,150"]]],
+ ["Starters & soup",[["Bruschetta","Tk 525"],["Spicy Garlic Mushroom","Tk 600"],["Minestrone Soup","Tk 600"],["Arancini","Tk 675"],["Cream of Mushroom Soup","Tk 750"]]],
+ ["Pasta, panini & mains",[["Italian Panini","Tk 700"],["Chicken Parmesan","Tk 850"],["Vegetable Pasta","Tk 900"],["Roasted Beef Panini","Tk 900"],["Alfredo Pasta","Tk 1,100"],["Calzone","Tk 1,150"],["Italian Seafood Pasta","Tk 1,375"]]],
+ ["Pizza",[["Margherita","Tk 1,250"],["Ortolana e Funghi","Tk 1,450"],["Chicken Pizza","Tk 1,600"]]],
+ ["Coffee & drinks",[["Espresso","Tk 225"],["Cappuccino","Tk 350"],["Hot Chocolate","Tk 500"],["Orange Juice","Tk 500"],["Cafe Mocha","Tk 550"],["Vanilla Frappe","Tk 625"],["Kiwi Mojito","Tk 800"]]]]},
+"Spaghetti Jazz":{src:"https://www.foodpanda.com.bd/chain/cq8ux/spaghetti-jazz/reviews",branch:"Gulshan 2",sec:[
+ ["Starters",[["Arancino","Tk 580"],["Carpaccio di Vitello","Tk 580"],["BBQ Grilled Mushroom","Tk 599"]]],
+ ["Pasta",[["Spaghetti al Pomodoro e Olive","Tk 1,099"],["Ravioli al Pomodoro Basilico","Tk 1,150"],["Penne alla Puttanesca","Tk 1,150"],["Canelloni con Legumi","Tk 1,190"],["Spaghetti Bolognese","Tk 1,250"],["Mediterranea","Tk 1,250"],["Lasagna con Legumi","Tk 1,250"],["Lasagne","Tk 1,350"]]],
+ ["Pizza & mains",[["Oriental Hot Pizza","from Tk 1,120"],["Mushroom Steak","Tk 1,790"]]]]},
+"Izakaya":{src:"https://foodpanda.com.bd/restaurant/uuff/izakaya-uuff",branch:"Gulshan 2",sec:[
+ ["Small plates",[["Miso Soup","Tk 90"],["Miso Eggplant Gyoza","Tk 350"],["Sesame Edamame","Tk 400"],["Fried Nori Beef Tacos","Tk 520"],["Chicken & Ebi Gyoza","Tk 520"],["Tofu Katsu Tacos","Tk 590"],["Ishikari Soup","Tk 650"],["Takoyaki","Tk 690"]]],
+ ["Sushi",[["Ebi Nigiri","Tk 220"],["Salmon Nigiri","Tk 260"],["Ebi Mentai Sushi","Tk 410"],["Avocado Salmon Mentai Sushi","Tk 600"],["Sushi Platter","Tk 750"],["Dragon Maki Roll","Tk 830"],["Spicy Tuna Maki Roll","Tk 1,350"],["Sushi Platter (24 pcs)","Tk 2,890"]]],
+ ["Ramen, udon & rice",[["Gyu Don","Tk 1,080"],["Beef Truffle Miso Ramen","Tk 1,180"],["Seafood Yuzu Ramen","Tk 1,190"],["Chicken Katsu Udon","Tk 1,310"],["Ikura Mentai Udon","Tk 1,890"]]],
+ ["BBQ boxes & dessert",[["Japanese Cheesecake","Tk 340"],["Matcha Cheesecake","Tk 550"],["DIY Ribeye BBQ Box","Tk 2,330"],["DIY Wagyu BBQ Box","Tk 5,150"]]]]},
+"Kimbap House by Koreana":{src:FP+"d3tk/kimbap-house-by-koreana-restaurant",branch:"Banani",sec:[
+ ["Kimbap & rice burgers",[["House Kimbap","Tk 500"],["Crispy Chicken Triangle Kimbap","Tk 500"],["Rice Burger","Tk 550"],["Tuna Mayo Kimbap","Tk 650"],["Double Cheese Rice Burger","Tk 700"],["Beef Bulgogi Triangle Kimbap","Tk 700"]]],
+ ["Street food",[["Korean Street Egg Dumpling","Tk 400"],["K-Street Toast","Tk 400"],["Tteokbokki","Tk 600"],["Chicken Gangjeong","Tk 600"],["Spicy Fried Chicken Skewers","Tk 600"],["Cheese Tteokbokki","Tk 650"],["Volcano Chicken Wings","Tk 650"],["Ra Bokki","Tk 750"]]],
+ ["Rice bowls & sets",[["Fried Egg Bibimbap","Tk 550"],["Korean Curry with Rice","Tk 550"],["Kimchi Fried Rice with Chicken","Tk 650"],["Spicy Chicken Bibimbap","Tk 650"],["Korean Chicken Cutlet","Tk 850"],["Yukgaejang, spicy beef soup","Tk 900"]]]]},
+"Chois":{src:FP+"gsjd/chois-korean-restaurant-gsjd",branch:"Gulshan 2, Road 107",sec:[
+ ["Korean",[["Chois Sot Bap","Tk 650"],["Spring Roll","Tk 900"],["Fried Chicken","Tk 950"],["Cheese Kimbap","Tk 1,050"],["Kimchi Fried Rice","Tk 1,100"],["Kimchi Jjigae","Tk 1,100"],["Chicken Katsu","Tk 1,100"],["Sogogi Japchae","Tk 1,300"],["Salmon Sushi","Tk 1,300"],["Hamburger Steak","Tk 1,500"]]],
+ ["Café & western",[["Bagel with Cream Cheese","Tk 500"],["Cream of Mushroom Soup","Tk 550"],["Chois Club Sandwich","Tk 650"],["BBQ Wings","Tk 650"],["Shrimp Aglio Olio","Tk 850"],["Margherita Pizza","Tk 900"]]],
+ ["Coffee & drinks",[["Espresso","Tk 180"],["Iced Green Tea","Tk 280"],["Hot Latte","Tk 300"],["Hot Chocolate","Tk 420"]]]]},
+"Koryori":{src:FP+"h5o2/koryori-gulshan",branch:"Gulshan 1",sec:[
+ ["Street snacks",[["Hotteok","Tk 100"],["Classic Corndog","Tk 220"],["Potato Corndog","Tk 250"],["Ramen Corndog","Tk 250"],["Sotteok Sotteok","Tk 250"],["Cheese Ball","Tk 320"]]],
+ ["Korean fried chicken",[["Jhalmuri Wings","Tk 359"],["Soy Garlic Wings","Tk 389"],["Jhalmuri Boneless","Tk 399"],["Market Style, quarter","Tk 399"],["Sweet Ginger Wings","Tk 429"],["Yangnyeom Wings","Tk 449"]]],
+ ["Tteokbokki, kimbap & bowls",[["Egg Kimbap","Tk 330"],["Beef Kimbap","Tk 350"],["Kimchi Fried Rice","Tk 350"],["Classic Tteokbokki","Tk 360"],["Tuna Kimbap","Tk 380"],["Classic Bibim Bowl","Tk 450"],["Rose Tteokbokki","Tk 480"],["Chikkin Bibim Bowl","Tk 500"],["Beefy Bibim Bowl","Tk 550"]]]]},
+"Khao San":{src:FP+"aus6/khao-san",branch:"Dhanmondi 2",sec:[
+ ["Starters & dim sum",[["Grilled Chicken Satay","Tk 245"],["Som Tam Salad","Tk 265"],["Chicken Lemongrass Siu Mai","Tk 270"],["Seafood Clear Soup","Tk 285"],["Beef & Basil Potsticker","Tk 295"],["Tom Yum Goong","Tk 296"],["Prawn & Cream Cheese Rangoon","Tk 375"],["Thai Seafood Salad","Tk 395"],["Fried Garlic Calamari","Tk 415"]]],
+ ["Curries",[["Thai Red Curry (veg)","Tk 295"],["Chicken Red Curry","Tk 395"],["Ginger Chicken","Tk 395"],["Seafood Yellow Curry","Tk 455"],["Basil Beef","Tk 505"],["Beef Red Curry","Tk 515"],["Wok Charred Beef","Tk 545"]]],
+ ["Noodles & rice",[["Thai Fried Rice","Tk 215"],["Tom Yum Rice with Prawn","Tk 255"],["Thai Chili Garlic Noodles","Tk 365"],["Pad Thai","Tk 385"],["Thai Fried Rice lunch deal","Tk 420"],["Tom Yum Bowl","Tk 595"],["Thai Seafood Bowl","Tk 615"]]]]},
+"Al-Majlis Arabian":{src:FP+"qovf/almajlis-arabian-restaurant",branch:"Gulshan 2, Road 52",sec:[
+ ["Breakfast & bakery",[["Molawah","Tk 200"],["Poached Egg","Tk 300"],["Shakshuka Adani","Tk 400"],["Fattah Maraq","Tk 500"]]],
+ ["Mezze & salad",[["Fattoush","Tk 400"],["Mixed Vegetable","Tk 400"],["Hummus","Tk 480"]]],
+ ["Mandi, kabsa & grill",[["Mandi Rice","Tk 300"],["Chicken Mandi","Tk 600"],["Chicken Kabsa","Tk 600"],["Chicken Tikka","Tk 850"],["Beef Eqdah","Tk 950"],["Laham Burma","Tk 1,400"],["Laham Mandi","Tk 1,550"],["Grilled Jumbo Prawn","Tk 2,100"]]],
+ ["Dessert & drinks",[["Green Tea","Tk 150"],["Basbusa","Tk 250"],["Virgin Mojito","Tk 299"],["Brownie with Ice Cream","Tk 300"],["Cafe Latte","Tk 375"],["Orange Juice","Tk 500"]]]]},
+"Handi":{src:"https://foodpanda.com.bd/restaurant/s4wb/handi-gulshan",branch:"Gulshan Avenue, Gulshan 2",sec:[
+ ["Breads & sides",[["Gulab Jamun","Tk 70"],["Plain Paratha","Tk 70"],["Rumali Roti","Tk 90"],["Butter Naan","Tk 125"],["Green Salad","Tk 170"],["Sweet Lassi","Tk 175"],["Alu Raita","Tk 265"]]],
+ ["Snacks & chaat",[["Dahi Fuchka","Tk 220"],["Chicken Roll","Tk 265"],["Vegetable Pakora","Tk 340"],["Plain Dosa","Tk 390"],["Chicken Tawa Kebab","Tk 440"],["Thai Thick Soup","Tk 695"]]],
+ ["Curries & tandoor",[["Tandoori Chicken","Tk 399"],["BBQ Chicken Sheek","Tk 440"],["Chicken Karahi","Tk 525"],["Beef Bhuna","Tk 595"],["Prawn Masala","Tk 595"],["Fish Karahi","Tk 650"],["Palak Paneer","Tk 660"],["Mutton Karahi","Tk 790"]]],
+ ["Rice & combos",[["Steamed Rice","Tk 80"],["Biryani Package 2","Tk 400"],["Combo 1","Tk 549"]]]]},
+"Kacchi Bhai":{src:FP+"k6kl/kacchi-bhai-gulshan",branch:"Gulshan 2, beside the Westin",sec:[
+ ["Kacchi & tehari",[["Mutton Tehari (1:1)","Tk 270"],["Basmati Kacchi (1:1)","Tk 330"],["Mutton Tehari with Borhani","Tk 330"],["Kacchi with Borhani & Firni","Tk 460"],["Kacchi Khadok (1:1)","Tk 530"],["Kacchi with Chicken Roast","Tk 590"],["Basmati Kacchi (1:3)","Tk 980"]]],
+ ["Polao & curry",[["Plain Polao","Tk 120"],["Chicken Roast","Tk 150"],["Beef Rezala","Tk 200"],["Beef Chaap","Tk 230"],["Beef Chaap with Plain Polao","Tk 290"],["Polao with Beef Rezala","Tk 330"],["Polao with Chicken Roast (1:3)","Tk 950"]]],
+ ["Sides & drinks",[["Jali Kebab","Tk 65"],["Firni","Tk 70"],["Doi","Tk 70"],["Borhani","Tk 80"],["Badam Sharbat","Tk 90"],["Malai Lassi","Tk 100"]]]]},
+"Utshob":{kind:"partial",src:FP+"oc63/utshob-chefs-table-gulshan-2",branch:"Chef's Table, Gulshan 2",note:"Only part of the menu is listed online. The regional combos (Noakhali duck khichuri Tk 490, Dinajpur khuder bhaat Tk 490, Dhakai mutton rezala Tk 775) were priced in a Business Standard review.",sec:[
+ ["Curries",[["Achari Chicken","Tk 225"],["Chicken Roast","Tk 345"],["Beef Kalabhuna","Tk 475"],["Beef Satkora","Tk 475"],["Mezbani Beef","Tk 475"],["Mutton Rezala","Tk 595"]]],
+ ["Rice & dessert",[["Plain Polao","Tk 125"],["Boondia Rabri","Tk 195"]]]]},
+"The Mezbaan Lounge":{src:FP+"c2zj/the-mezbaan-lounge",branch:"Banani, Road 10",sec:[
+ ["Mezbani & curry",[["Thick Dal","Tk 100"],["Lau Chingri","Tk 150"],["Chicken Curry","Tk 390"],["Mezbaani Beef","Tk 410"],["Mezbaani Kala Bhuna","Tk 480"]]],
+ ["Fish",[["Fried Rui","Tk 390"],["Fried Rupchanda","Tk 640"],["Fried Ilish","Tk 650"]]],
+ ["Rice, bhaji & bhorta",[["Begun Bhorta","Tk 95"],["Plain Rice","Tk 100"],["Begun Bhaji","Tk 110"],["Lal Shak Chingri Bhaji","Tk 130"],["Korola Chingri Bhaji","Tk 150"],["Beef Akhni Biryani","Tk 480"],["Set Menu 3","Tk 540"],["Set Menu 1 (rice, mezbani beef, dal)","Tk 630"]]],
+ ["Bread, tea & dessert",[["Ring Paratha","Tk 70"],["Luchi","Tk 80"],["Milk Tea","Tk 90"],["Masala Tea","Tk 120"],["Lounge Special Kulfi","Tk 210"],["Borhani","Tk 220"],["Coconut Pudding","Tk 250"]]]]}
+});
+window.MENUS["Khazana"].note="Khazana's own website lists its dishes but not prices, so prices here are from foodpanda.";

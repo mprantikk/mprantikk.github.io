@@ -78,9 +78,10 @@ dialog::backdrop{background:rgba(10,20,15,.6)}
 .fm-cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fm-sec{padding:4px 16px 10px}.fm-sec h4{margin:12px 0 4px;font-size:15px;color:var(--red);font-weight:600}
 .fm-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:15px}
-.fm-row:last-child{border:0}.fm-row b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fm-row:last-child{border:0}.fm-row b{flex:none;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fm-foot{font-size:13px;color:var(--mute);padding:10px 16px 14px;border-top:1px solid var(--line)}
 .fm-foot a{color:inherit}
+.fm-note{margin:0;padding:10px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
 .mbadge{display:inline-block;margin-left:6px;font-size:12px;background:var(--chip);border-radius:99px;padding:1px 8px;color:var(--ink);vertical-align:1px}
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
 .act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;text-decoration:none;font-weight:600;padding:0 14px;text-align:center}
@@ -119,7 +120,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
   <div class="grid" id="grid"></div>
 </main>
 
-<footer>Prices are approximate per person and dishes are each place's best-known orders, gathered from Dhaka food press and travel guides; in-portal menus come from each restaurant's foodpanda listing (checked Nov 2026) and use delivery prices. Photos open the restaurant's real images on Google.</footer>
+<footer>Prices are approximate per person and dishes are each place's best-known orders, gathered from Dhaka food press and travel guides; menus come from the restaurant's own website where it publishes prices, then press reviews found on Google, then foodpanda (checked Nov 2026). Each menu names its source. Photos open the restaurant's real images on Google.</footer>
 
 <dialog id="dlg" aria-labelledby="dName"></dialog>
 
@@ -128,7 +129,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 {
 const MENUS=window.MENUS||{};
 const C={
- bengali:{n:"Bengali",c:["#e9b44c","#c4512b","#7a9a3a"]},
+ bengali:{n:"Bangladeshi",c:["#e9b44c","#c4512b","#7a9a3a"]},
  biryani:{n:"Biryani & Mughlai",c:["#f0c94a","#a8452a","#e8e0c8"]},
  japanese:{n:"Japanese",c:["#d6372a","#f3efe6","#2b2b2b"]},
  thai:{n:"Thai",c:["#5fa04e","#e8762b","#f2d14b"]},
@@ -161,7 +162,7 @@ const R=[
 ["Pan Tao","thai","Banani",3,"Authentic Thai led by a Thailand-born head chef with 27 years in kitchens.",["Tom yum","Som tam","Massaman curry"]],
 ["Thai Emerald","thai","Gulshan",2,"Long-standing Gulshan 1 Thai house on Road 2.",["Thai soup","Fried rice","Basil chicken"]],
 ["Bunka","asian","Gulshan",3,"Oriental all-you-can-eat with a charming setting.",["All-you-can-eat oriental","Sushi","Grill"]],
-["Hebaang","asian","Gulshan",2,"Experimental Asian with a deshi twist to suit Bengali taste buds.",["Asian fusion bowls","Dumplings","Noodles"]],
+["Hebaang","bengali","Mirpur",1,"Chakma cuisine from the hill tracts in a bamboo-lined Shewrapara dining room.",["Hebaang (steamed in bamboo or banana leaf)","Bamboo shoot","Pajon mixed vegetables","Rozela tea"]],
 ["Seasonal Tastes","asian","Gulshan",4,"Pan-Asian buffets in a relaxed, luxurious room at The Westin.",["Pan-Asian buffet","À la carte comfort food","Fresh juices"]],
 ["Brio","italian","Gulshan",3,"Gulshan 2 pizzeria with a devoted following for its Italian pizza.",["Italian pizza","Pasta","Tiramisu"]],
 ["Pizza da Wali","italian","Gulshan",3,"Chef Wali Ullah's labour of love — only 24 guests per lunch or dinner.",["Wood-fired pizza","Antipasti","Reserve ahead"]],
@@ -176,12 +177,24 @@ const R=[
 ["Tri-Voj Kabab","turkish","Mogbazar",1,"Well-rated Turkish and kebab house on New Eskaton Road.",["Kebab platter","Rice dishes","Curry"]],
 ["Koreana","korean","Gulshan",3,"Authentic Korean with consistent quality, Gulshan Road 118.",["Korean BBQ","Bibimbap","Kimchi jjigae"]],
 ["Goong","korean","Gulshan",3,"Well-regarded, pricey Korean that also does sushi.",["Bulgogi","Japchae","Sushi"]],
-["Grill on the Skyline","grill","Gulshan",3,"Rooftop BBQ on Gulshan Avenue with dazzling city views.",["Mixed grill","BBQ platter","Night-view seating"]],
+["Grill on the Skyline","grill","Airport Road",3,"Rooftop BBQ at the Regency Hotel, with city views and the airport runway below.",["Mixed grill","BBQ platter","Seafood"]],
 ["SEAR","grill","Gulshan",4,"Creative, Asian-rooted grill on Level 18 of the Renaissance.",["Steaks","Asian-style grills","Skyline views"]],
 ["Manzo","grill","Gulshan",3,"Affordable fine dining in an art-and-culture setting.",["Burrata","Miso butter","Tasting plates"]],
 ["Butternote Jazz Café","grill","Banani",3,"One-of-a-kind Banani jazz café serving fine-dining plates.",["Chef's specials","Live jazz evenings"]],
 ["Barcode Cafe","grill","Banani",2,"Popular Banani spot with a diverse multi-cuisine menu and inviting ambience.",["Italian plates","Grills","Desserts"]],
 ["Bahar (Renaissance)","grill","Gulshan",4,"Stylish all-day international restaurant with chandeliers and private dining rooms.",["International buffet","All-day à la carte"]]
+,["Biancaffé","italian","Gulshan",3,"Gulshan Avenue Italian café for thin-crust pizza, pasta, panini and a long coffee list.",["Chicken pizza","Alfredo pasta","Arancini"]],
+["Spaghetti Jazz","italian","Gulshan",3,"Gulshan 2 Italian favourite; regulars single out the lasagne, which feeds two.",["Lasagne","Spaghetti bolognese","Arancino"]],
+["Izakaya","japanese","Gulshan",3,"Japanese tapas, sushi and ramen on Gulshan Avenue, with DIY ribeye and wagyu BBQ boxes.",["Fried nori beef tacos","Beef truffle miso ramen","Sushi platter"]],
+["Kimbap House by Koreana","korean","Banani",2,"Koreana's casual Banani spin-off for kimbap, tteokbokki and Korean fried chicken.",["Tuna mayo kimbap","Cheese tteokbokki","Chicken gangjeong"]],
+["Chois","korean","Gulshan",3,"Korean fusion in a warm, homely Gulshan 2 house run by chef HaEun Choi.",["Sogogi japchae","Kimchi jjigae","Chois sot bap"]],
+["Koryori","korean","Gulshan",1,"Korean street-food bar: corndogs, Korean fried chicken, tteokbokki and kimbap.",["Yangnyeom wings","Rose tteokbokki","Potato corndog"]],
+["Khao San","thai","Dhanmondi",2,"Modern Thai with dim sum and good-value lunch deals; also has a Gulshan 1 branch.",["Tom yum bowl","Pad thai","Prawn & cream cheese rangoon"]],
+["Al-Majlis Arabian","turkish","Gulshan",2,"Yemeni-Arabian kitchen for mandi, kabsa and charcoal-cooked meats.",["Laham mandi","Chicken kabsa","Shakshuka"]],
+["Handi","indian","Gulshan",2,"Busy Gulshan Avenue North Indian spot for karahis, tandoor, dosa and chaat.",["Mutton karahi","Tandoori chicken","Dahi fuchka"]],
+["Kacchi Bhai","biryani","Gulshan",2,"Among foodpanda's highest-rated kacchi houses, with 35,000+ reviews; beside the Westin.",["Basmati kacchi","Kacchi khadok","Beef chaap"]],
+["Utshob","bengali","Gulshan",2,"District-by-district Bangladeshi comfort food at Chef's Table Gulshan.",["Noakhali haas bhuna khichuri","Dinajpur khuder bhaat","Beef satkora"]],
+["The Mezbaan Lounge","bengali","Banani",2,"Banani spot for Chattogram mezbani beef with bhorta, bhaji and fried ilish.",["Mezbaani beef set","Mezbaani kala bhuna","Fried ilish"]]
 ].map(([name,cu,area,p,blurb,dishes],i)=>({id:i,name,cu,area,p,blurb,dishes}));
 
 const $=s=>document.querySelector(s);
@@ -266,11 +279,16 @@ function render(){
   $("#count").textContent=`${list.length} place${list.length===1?"":"s"}`;
   $("#grid").innerHTML=list.length?list.map(r=>`<button class="card" data-id="${r.id}">
     <div class="cover">${plate(r,320,150)}<span class="price">${P[r.p]}</span>${fav.has(r.name)?'<span class="heart">♥</span>':""}</div>
-    <div class="body"><h3>${esc(r.name)}</h3><div class="meta">${esc(C[r.cu].n)} · ${esc(r.area)}${MENUS[r.name]?'<span class="mbadge">Menu</span>':""}</div>
+    <div class="body"><h3>${esc(r.name)}</h3><div class="meta">${esc(C[r.cu].n)} · ${esc(r.area)}${MENUS[r.name]?`<span class="mbadge">${MENUS[r.name].kind==="guide"?"Prices":"Menu"}</span>`:""}</div>
     <div class="dish"><b>Order:</b> ${esc(r.dishes[0])}</div></div></button>`).join("")
     :`<div class="empty">No places match. Try another cuisine or clear the search.</div>`;
 }
 
+const SRC={website:"the restaurant's own website",press:"",foodpanda:"the restaurant's foodpanda listing"};
+function srcLine(m){const t=m.srcType||"foodpanda";
+  const name=t==="press"?esc(m.srcName||"press coverage"):SRC[t];
+  const when=t==="foodpanda"?"checked Nov 2026":m.checked?esc(m.checked):"";
+  return `Source: <a href="${esc(m.src)}" target="_blank" rel="noopener">${name}</a>${when?", "+when:""}.${t==="foodpanda"?" Delivery prices; dine-in can differ.":""}`}
 function g(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
 function open(id){
   const r=R[id],n=r.name.replace(/\s*\(.*\)/,""),loc=n+" restaurant "+r.area+" Dhaka";
@@ -280,14 +298,15 @@ function open(id){
   <div class="tags"><span class="tag">${esc(C[r.cu].n)}</span><span class="tag">${esc(r.area)}</span><span class="tag">${P[r.p]} per person</span></div>
   <p>${esc(r.blurb)}</p>
   <div class="menu"><h3>What to order</h3><ol>${r.dishes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
-  ${m?`<div class="fm" id="fullMenu"><div class="fm-h"><h3>Menu</h3><small>${esc(m.branch)} branch · ${m.sec.reduce((a,x)=>a+x[1].length,0)} items</small></div>
-   <div class="fm-cats">${["All",...m.sec.map(x=>x[0])].map((c,i)=>`<button data-c="${i-1}" aria-pressed="${i===0}">${esc(c)}</button>`).join("")}</div>
-   ${m.sec.map(([c,items],i)=>`<div class="fm-sec" data-i="${i}"><h4>${esc(c)}</h4>${items.map(([n,pr])=>`<div class="fm-row"><span>${esc(n)}</span><b>${esc(pr)}</b></div>`).join("")}</div>`).join("")}
-   <div class="fm-foot">From the restaurant's <a href="${esc(m.src)}" target="_blank" rel="noopener">foodpanda listing</a>, checked Nov 2026. Delivery prices; dine-in can differ.</div></div>`
+  ${m?`<div class="fm" id="fullMenu"><div class="fm-h"><h3>${m.kind==="guide"?"Price guide":m.kind==="partial"?"Menu (partial)":"Menu"}</h3><small>${esc(m.branch)}${m.kind==="guide"?"":` · ${m.sec.reduce((a,x)=>a+x[1].length,0)} items`}</small></div>
+   ${m.note?`<p class="fm-note">${esc(m.note)}</p>`:""}
+   ${m.sec.length>1?`<div class="fm-cats">${["All",...m.sec.map(x=>x[0])].map((c,i)=>`<button data-c="${i-1}" aria-pressed="${i===0}">${esc(c)}</button>`).join("")}</div>`:""}
+   ${m.sec.map(([c,items],i)=>`<div class="fm-sec" data-i="${i}">${m.sec.length>1?`<h4>${esc(c)}</h4>`:""}${items.map(([n,pr])=>`<div class="fm-row"><span>${esc(n)}</span><b>${esc(pr)}</b></div>`).join("")}</div>`).join("")}
+   <div class="fm-foot">${srcLine(m)}</div></div>`
   :`<div class="fm"><div class="fm-h"><h3>Menu</h3></div><div class="fm-foot">I couldn't find an online menu for this place yet. Use "Find menu on Google" below, or send a photo of the menu to have it added.</div></div>`}
   <div class="actions">
    <a class="act a1" target="_blank" rel="noopener" href="${g(loc+" interior ambience")}&tbm=isch">Ambience photos</a>
-   ${m?`<a class="act a2" href="#" id="toMenu">See menu</a>`:`<a class="act a2" target="_blank" rel="noopener" href="${g(loc+" menu")}">Find menu on Google</a>`}
+   ${m?`<a class="act a2" href="#" id="toMenu">${m.kind==="guide"?"See prices":"See menu"}</a>`:`<a class="act a2" target="_blank" rel="noopener" href="${g(loc+" menu")}">Find menu on Google</a>`}
    <a class="act a3" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc)}">Map, reviews &amp; photos</a>
   </div>
   <button class="save" id="saveBtn">${fav.has(r.name)?"♥ Saved — tap to remove":"♡ Save to my list"}</button>
