@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhaka Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, appetising city food guide — confident, not fussy
+   IDEA: a Dhaka restaurant's laminated menu card crossed with a rickshaw-art panel
+   PICTURE: top-down thali plates, one per restaurant, coloured by cuisine
+   COLOUR and TYPE: bottle green field, chili red accent, turmeric support; Yeseva One + Hind
+   LAYOUT: green masthead with cuisine tabs, filter row, card grid, detail sheet */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#12100d);--ink:light-dark(#1c1a16,#f1ece2);--mute:light-dark(#6b645a,#a69d8f);
+--card:light-dark(#fff,#1c1915);--line:light-dark(#e6dfd2,#2e2a23);
+--green:#0e3d2f;--green2:#165a45;--red:#d6372a;--tur:#eaa221;--chip:light-dark(#efe9dd,#26221c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tur);outline-offset:2px}
+.mast{background:var(--green);color:#f6efe0;padding:clamp(24px,4vw,48px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.mast-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.mast h1{font-size:clamp(38px,6vw,64px)}
+.mast p{max-width:52ch;color:#d8cfbd;margin:12px 0 0;font-size:17px}
+.stats{display:flex;gap:28px;margin-top:18px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Yeseva One",serif;font-size:30px;color:var(--tur);font-weight:400;line-height:1}
+.stats span{font-size:14px;color:#cfc5b1}
+.hero-art{height:230px}.hero-art svg{width:100%;height:100%}
+.tabs{max-width:1240px;margin:24px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:transparent;color:#d8cfbd;padding:12px 16px 14px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px;white-space:nowrap;font-weight:500}
+.tab small{opacity:.7;margin-left:4px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab:hover:not([aria-selected=true]){background:var(--green2)}
+.tools{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px;font-size:16px}
+.tools input{flex:1 1 240px}
+.fav-btn{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;cursor:pointer}
+.fav-btn[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 48px}
+.lede{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin:6px 0 16px}
+.lede h2{font-size:clamp(26px,3.4vw,36px)}
+.lede p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.cover{height:150px;position:relative}.cover svg{width:100%;height:100%;display:block}
+.price{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.heart{position:absolute;top:10px;left:10px;color:#fff;font-size:18px;text-shadow:0 1px 3px #000}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:21px}
+.meta{font-size:14px;color:var(--mute)}
+.dish{font-size:14px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.dish b{color:var(--red);font-weight:600}
+.empty{padding:48px 16px;text-align:center;color:var(--mute);grid-column:1/-1}
+dialog{border:0;padding:0;border-radius:20px;width:min(680px,94vw);max-height:90vh;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(10,20,15,.6)}
+.d-cover{height:200px;position:relative}.d-cover svg{width:100%;height:100%;display:block}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
+.d-body{padding:20px clamp(16px,4vw,28px) 26px}
+.d-body h2{font-size:clamp(28px,4vw,38px)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tag{background:var(--chip);border-radius:99px;padding:3px 11px;font-size:14px;white-space:nowrap}
+.menu{margin:18px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.menu h3{font-size:20px;padding:12px 16px;background:var(--green);color:#f6efe0}
+.menu ol{margin:0;padding:6px 16px 10px 40px}
+.menu li{padding:8px 0;border-bottom:1px dotted var(--line)}.menu li:last-child{border:0}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;text-decoration:none;font-weight:600;padding:0 14px;text-align:center}
+.a1{background:var(--red);color:#fff}.a2{background:var(--tur);color:#1c1a16}.a3{background:var(--chip);color:var(--ink)}
+.save{margin-top:12px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px max(5vw,16px) 40px;max-width:1240px;margin:auto}
+@media(max-width:700px){.mast-in{grid-template-columns:1fr}.hero-art{height:150px;order:-1;max-width:260px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div>
+      <h1>Dhaka Table</h1>
+      <p>The city's most-loved restaurants, from Old Dhaka biryani houses to Gulshan fine dining. Pick a cuisine, open a place for what to order, then jump to real ambience photos and the full menu.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Cuisines"></nav>
+</header>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="Search restaurant, dish or area" aria-label="Search">
+  <select id="area" aria-label="Area"></select>
+  <select id="price" aria-label="Price">
+    <option value="">Any budget</option><option value="1">৳ under Tk500</option><option value="2">৳৳ Tk500–1,500</option><option value="3">৳৳৳ Tk1,500–3,000</option><option value="4">৳৳৳৳ Tk3,000+</option>
+  </select>
+  <button class="fav-btn" id="favOnly" aria-pressed="false">♥ Saved</button>
+</div>
+
+<main class="wrap">
+  <div class="lede"><h2 id="title">All cuisines</h2><p id="count"></p></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>Prices are approximate per person and dishes are each place's best-known orders, gathered from Dhaka food press and travel guides; menus and branches change, so tap <b>Full menu</b> for the current list. Photos open the restaurant's real images on Google.</footer>
+
+<dialog id="dlg" aria-labelledby="dName"></dialog>
+
+<script>
+{
+const C={
+ bengali:{n:"Bengali",c:["#e9b44c","#c4512b","#7a9a3a"]},
+ biryani:{n:"Biryani & Mughlai",c:["#f0c94a","#a8452a","#e8e0c8"]},
+ japanese:{n:"Japanese",c:["#d6372a","#f3efe6","#2b2b2b"]},
+ thai:{n:"Thai",c:["#5fa04e","#e8762b","#f2d14b"]},
+ asian:{n:"Pan-Asian",c:["#b83226","#e9a03b","#3d6b4f"]},
+ italian:{n:"Italian",c:["#c8352b","#f2e6c9","#4f8a3c"]},
+ indian:{n:"Indian",c:["#e07a1f","#9c2f1f","#f3d9a4"]},
+ turkish:{n:"Turkish & Middle Eastern",c:["#c2502f","#e8d6a8","#6f8f3a"]},
+ korean:{n:"Korean",c:["#cf3b2d","#f1e9da","#2f5b8a"]},
+ grill:{n:"Grill & Contemporary",c:["#6b3a2a","#e8a63b","#2c2c2c"]}
+};
+const R=[
+["Kasturi","bengali","Dhanmondi",2,"One of the city's best for Bengali cuisine, bringing back rare home dishes year-round.",["Khuder bhaat","Chui pitha","Duck curry (all year)","Bhorta platter"]],
+["Chittagong Bull","bengali","Gulshan",2,"Among the first to bring authentic Chattogram dishes to Dhaka, and still a favourite.",["Mezban beef","Kala bhuna","Chittagong-style dal","Shutki bhorta"]],
+["Nirob Hotel","bengali","Old Dhaka",1,"No-frills Nazira Bazar lunch house famous for its long spread of bhortas with rice.",["Bhorta selection","Bhaji","Fish curry","Daal"]],
+["Jagannath Vojanaloy","bengali","Old Dhaka",1,"One of Old Dhaka's best-known vegetarian eateries, tucked into Tatibazar.",["Niramish thali","Shukto","Labra","Daal"]],
+["Haji Biryani","biryani","Old Dhaka",1,"An Old Dhaka institution since 1939 that does one dish, mutton biryani, exceedingly well. Tiny, expect to share tables.",["Mutton biryani (the only dish)"]],
+["Star Kabab & Restaurant","biryani","Banani",1,"Branches across Banani, Gulshan, Karwan Bazar, Dhanmondi and Old Dhaka serving Mughlai, Bangla and Chinese.",["Kacchi biryani","Mutton leg roast","Chicken tawa kabab","Reshmi kabab"]],
+["Al Razzak","biryani","Old Dhaka",1,"Old Dhaka favourite renowned for kacchi, mutton glassi and a much-loved cup of tea.",["Kacchi biryani","Mutton glassi","Milk tea"]],
+["Sultan's Dine","biryani","Dhanmondi",2,"Kacchi specialist with several branches; many call it one of the best kacchis in town.",["Basmati kacchi","Borhani","Firni","Jali kabab"]],
+["Royal Hotel","biryani","Old Dhaka",1,"Lalbagh classic, counted among Old Town's top biryani stops.",["Kacchi biryani","Borhani","Morog polao","Lassi"]],
+["Hazi Nanna Biryani","biryani","Old Dhaka",1,"Old Dhaka name synonymous with morog polao.",["Morog polao","Mutton kacchi","Jorda"]],
+["Kacchi Darbar","biryani","Uttara",2,"Family-friendly kacchi chain with basmati kacchi and combo platters.",["Basmati kacchi","Combo platter","Borhani"]],
+["Grand Nawab","biryani","Old Dhaka",2,"Unusually for Old Dhaka's traditional eateries, it's air-conditioned — comfortable in summer.",["Kacchi biryani","Chicken roast","Jali kabab"]],
+["Izumi Japanese Kitchen","japanese","Gulshan",4,"Serene, elegant Gulshan 2 room often named Dhaka's top Japanese.",["Sushi & sashimi","Signature rolls","Robata grill","Tempura"]],
+["Samdado Japanese Cuisine","japanese","Gulshan",3,"Long-running Japanese spot loved for teppanyaki and sushi.",["Teppanyaki","Sushi platter","Bento"]],
+["Sushi Samurai","japanese","Gulshan",3,"Sushi-focused favourite on most Dhaka Japanese lists.",["Maki rolls","Nigiri","Ramen"]],
+["Takumi","japanese","Gulshan",3,"Homely Japanese cooking with dishes you rarely see elsewhere in Dhaka.",["Home-style set meals","Donburi","Udon"]],
+["Laughing Buddha","thai","Gulshan",2,"Traditional Thai plus the spicier, lesser-known food of northern Thailand.",["Northern Thai curries","Chicken & prawn pad thai","Coconut seafood soup"]],
+["Real Thai","thai","Gulshan",3,"Flavourful, beautifully presented Thai, on the pricier side.",["Tom yum","Green curry","Pad thai"]],
+["Pan Tao","thai","Gulshan",3,"Authentic Thai led by a Thailand-born head chef with 27 years in kitchens.",["Tom yum","Som tam","Massaman curry"]],
+["Thai Emerald","thai","Gulshan",2,"Long-standing Gulshan 1 Thai house on Road 2.",["Thai soup","Fried rice","Basil chicken"]],
+["Bunka","asian","Gulshan",3,"Oriental all-you-can-eat with a charming setting.",["All-you-can-eat oriental","Sushi","Grill"]],
+["Hebaang","asian","Gulshan",2,"Experimental Asian with a deshi twist to suit Bengali taste buds.",["Asian fusion bowls","Dumplings","Noodles"]],
+["Seasonal Tastes","asian","Gulshan",4,"Pan-Asian buffets in a relaxed, luxurious room at The Westin.",["Pan-Asian buffet","À la carte comfort food","Fresh juices"]],
+["Brio","italian","Gulshan",3,"Gulshan 2 pizzeria with a devoted following for its Italian pizza.",["Italian pizza","Pasta","Tiramisu"]],
+["Pizza da Wali","italian","Gulshan",3,"Chef Wali Ullah's labour of love — only 24 guests per lunch or dinner.",["Wood-fired pizza","Antipasti","Reserve ahead"]],
+["Raffinato","italian","Gulshan",3,"Insists on authentic Italian, without local twists.",["Handmade pasta","Risotto","Pizza"]],
+["Bella Italia","italian","Gulshan",3,"Gulshan Avenue Italian staple.",["Pizza","Pasta","Steak"]],
+["Prego (The Westin)","italian","Gulshan",4,"Fresh pasta, homemade bread and hand-tossed pizza from an open show kitchen; dinner 6:30–11:30 PM.",["Fresh pasta","Hand-tossed pizza","Homemade bread"]],
+["Khazana","indian","Gulshan",3,"North Indian dining on Gulshan Avenue.",["Butter chicken","Dal makhani","Tandoori platter","Biryani"]],
+["Santoor","indian","Gulshan",3,"Billed as a 'symphony of dining', known for tandoor kebabs.",["Tandoor kebabs","Curries","Naan"]],
+["Lucknow","indian","Banani",2,"Kemal Ataturk Avenue spot for Awadhi-style kebabs and curries.",["Kebab platter","Biryani","Korma"]],
+["The Atrium","indian","Baridhara",4,"Old-world charm with Thai and Indian cuisine and buffets.",["Buffet","Indian curries","Thai dishes"]],
+["Istanbul Restaurant","turkish","Gulshan",3,"A slice of Turkey with traditional decor; a popular lunch spot.",["Lahmacun","Iskender kebap","Lentil soup","Hummus & pita"]],
+["Tri-Voj Kabab","turkish","Mogbazar",1,"Well-rated Turkish and kebab house on New Eskaton Road.",["Kebab platter","Rice dishes","Curry"]],
+["Koreana","korean","Gulshan",3,"Authentic Korean with consistent quality, Gulshan Road 118.",["Korean BBQ","Bibimbap","Kimchi jjigae"]],
+["Goong","korean","Gulshan",3,"Well-regarded, pricey Korean that also does sushi.",["Bulgogi","Japchae","Sushi"]],
+["Grill on the Skyline","grill","Gulshan",3,"Rooftop BBQ on Gulshan Avenue with dazzling city views.",["Mixed grill","BBQ platter","Night-view seating"]],
+["SEAR","grill","Gulshan",4,"Creative, Asian-rooted grill on Level 18 of the Renaissance.",["Steaks","Asian-style grills","Skyline views"]],
+["Manzo","grill","Gulshan",3,"Affordable fine dining in an art-and-culture setting.",["Burrata","Miso butter","Tasting plates"]],
+["Butternote Jazz Café","grill","Banani",3,"One-of-a-kind Banani jazz café serving fine-dining plates.",["Chef's specials","Live jazz evenings"]],
+["Barcode Cafe","grill","Banani",2,"Popular Banani spot with a diverse multi-cuisine menu and inviting ambience.",["Italian plates","Grills","Desserts"]],
+["Bahar (Renaissance)","grill","Gulshan",4,"Stylish all-day international restaurant with chandeliers and private dining rooms.",["International buffet","All-day à la carte"]]
+].map(([name,cu,area,p,blurb,dishes],i)=>({id:i,name,cu,area,p,blurb,dishes}));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const P=["","৳","৳৳","৳৳৳","৳৳৳৳"];
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("dt-fav")||"[]"))}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("dt-fav",JSON.stringify([...fav]))}catch(e){}};
+let cur="all",favOnly=false;
+
+function hash(s){let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h}
+function plate(r,W,H){
+  const [a,b,c]=C[r.cu].c,h=hash(r.name),cx=W/2,cy=H/2,R=Math.min(W,H)*.42;
+  const bowls=[];const n=3+(h%3);
+  for(let i=0;i<n;i++){const ang=(h%360)/57+i*(6.283/n),rr=R*.55;
+    bowls.push({x:cx+Math.cos(ang)*rr,y:cy+Math.sin(ang)*rr,r:R*(.22+((h>>i)%5)*.012),f:[a,b,c][i%3]})}
+  const bg=r.cu==="japanese"||r.cu==="korean"?"#1f2a2a":"#0e3d2f";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(r.name)} illustration">
+  <rect width="${W}" height="${H}" fill="${bg}"/>
+  <g opacity=".14" fill="${a}">${Array.from({length:14},(_,k)=>`<circle cx="${(k*67+h%50)%W}" cy="${(k*41+h%30)%H}" r="${6+k%4*3}"/>`).join("")}</g>
+  <ellipse cx="${cx+6}" cy="${cy+10}" rx="${R}" ry="${R}" fill="rgba(0,0,0,.35)"/>
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="#d9d4c7"/><circle cx="${cx}" cy="${cy}" r="${R*.9}" fill="#f4f0e6"/>
+  <circle cx="${cx}" cy="${cy}" r="${R*.3}" fill="#fffaf0" stroke="#e7dfcd"/>
+  ${bowls.map(o=>`<circle cx="${o.x+2}" cy="${o.y+3}" r="${o.r}" fill="rgba(0,0,0,.18)"/><circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="#c9c2b2"/><circle cx="${o.x}" cy="${o.y}" r="${o.r*.8}" fill="${o.f}"/><circle cx="${o.x-o.r*.25}" cy="${o.y-o.r*.25}" r="${o.r*.22}" fill="#fff" opacity=".35"/>`).join("")}
+  </svg>`;
+}
+
+const counts=k=>R.filter(r=>k==="all"||r.cu===k).length;
+$("#tabs").innerHTML=[["all","All"],...Object.entries(C).map(([k,v])=>[k,v.n])]
+  .map(([k,n])=>`<button class="tab" role="tab" data-k="${k}" aria-selected="false">${esc(n)}<small>${counts(k)}</small></button>`).join("");
+const areas=[...new Set(R.map(r=>r.area))].sort();
+$("#area").innerHTML=`<option value="">All areas</option>`+areas.map(a=>`<option>${esc(a)}</option>`).join("");
+$("#stats").innerHTML=`<div><b>${R.length}</b><span>restaurants</span></div><div><b>${Object.keys(C).length}</b><span>cuisines</span></div><div><b>${areas.length}</b><span>neighbourhoods</span></div>`;
+$("#heroArt").innerHTML=plate({name:"Dhaka Table thali",cu:"bengali"},360,230);
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase(),ar=$("#area").value,pr=+$("#price").value;
+  const list=R.filter(r=>(cur==="all"||r.cu===cur)&&(!ar||r.area===ar)&&(!pr||r.p===pr)&&(!favOnly||fav.has(r.name))
+    &&(!q||[r.name,r.area,r.blurb,...r.dishes].join(" ").toLowerCase().includes(q)));
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k===cur));
+  $("#title").textContent=cur==="all"?"All cuisines":C[cur].n;
+  $("#count").textContent=`${list.length} place${list.length===1?"":"s"}`;
+  $("#grid").innerHTML=list.length?list.map(r=>`<button class="card" data-id="${r.id}">
+    <div class="cover">${plate(r,320,150)}<span class="price">${P[r.p]}</span>${fav.has(r.name)?'<span class="heart">♥</span>':""}</div>
+    <div class="body"><h3>${esc(r.name)}</h3><div class="meta">${esc(C[r.cu].n)} · ${esc(r.area)}</div>
+    <div class="dish"><b>Order:</b> ${esc(r.dishes[0])}</div></div></button>`).join("")
+    :`<div class="empty">No places match. Try another cuisine or clear the search.</div>`;
+}
+
+function g(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
+function open(id){
+  const r=R[id],n=r.name.replace(/\s*\(.*\)/,""),loc=n+" restaurant "+r.area+" Dhaka";
+  const d=$("#dlg");
+  d.innerHTML=`<div class="d-cover">${plate(r,680,200)}<button class="close" aria-label="Close">×</button></div>
+  <div class="d-body"><h2 id="dName">${esc(r.name)}</h2>
+  <div class="tags"><span class="tag">${esc(C[r.cu].n)}</span><span class="tag">${esc(r.area)}</span><span class="tag">${P[r.p]} per person</span></div>
+  <p>${esc(r.blurb)}</p>
+  <div class="menu"><h3>What to order</h3><ol>${r.dishes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+  <div class="actions">
+   <a class="act a1" target="_blank" rel="noopener" href="${g(loc+" interior ambience")}&tbm=isch">Ambience photos</a>
+   <a class="act a2" target="_blank" rel="noopener" href="${g(loc+" menu")}">Full menu</a>
+   <a class="act a3" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc)}">Map, reviews &amp; photos</a>
+  </div>
+  <button class="save" id="saveBtn">${fav.has(r.name)?"♥ Saved — tap to remove":"♡ Save to my list"}</button>
+  <p class="note">Photos and full menus open on Google in a new tab, so you always see the restaurant's latest pictures and prices.</p></div>`;
+  d.querySelector(".close").onclick=()=>d.close();
+  $("#saveBtn").onclick=()=>{fav.has(r.name)?fav.delete(r.name):fav.add(r.name);saveFav();open(id);render()};
+  if(!d.open)d.showModal();
+}
+
+function setCu(k){cur=C[k]?k:"all";render()}
+$("#tabs").onclick=e=>{const t=e.target.closest(".tab");if(!t)return;const k=t.dataset.k;
+  if(k==="all")history.replaceState(null,"",location.pathname);else location.hash=k;setCu(k);t.scrollIntoView({inline:"nearest",block:"nearest"})};
+$("#grid").onclick=e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.id)};
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")e.target.close()});
+["q","area","price"].forEach(i=>$("#"+i).addEventListener("input",render));
+$("#favOnly").onclick=e=>{favOnly=!favOnly;e.currentTarget.setAttribute("aria-pressed",favOnly);render()};
+window.addEventListener("hashchange",()=>setCu(location.hash.slice(1)));
+setCu(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
