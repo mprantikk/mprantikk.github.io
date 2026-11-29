@@ -191,3 +191,18 @@ Object.assign(window.MENUS,{
 "The Garden Kitchen":{kind:"guide",srcType:"press",srcName:"The Bangladesh Monitor",checked:"Sep 2024",src:"https://www.bangladeshmonitor.com.bd/hotel-pdf/weekend-gourmet-nights-at-sheraton-dhaka-3",branch:"Sheraton Dhaka, 14th floor",note:"Buffet prices change with themed nights and festivals; drinks are extra.",sec:[["Price guide",[["Weekend gourmet buffet dinner (Thu & Fri), per person","Tk 8,950 net"]]]]},
 "Epi":{kind:"guide",srcType:"press",srcName:"Restaurant Guru listing",checked:"2026",src:"https://restaurantguru.com/EPI-Dhaka",branch:"Plot 118, Gulshan Avenue",note:"Booking advised; each guest must order at least one course; smart casual dress.",sec:[["Price guide",[["Per person","about Tk 2,000+"]]]]}
 });
+
+/* ---- Steakhouse additions, 29 Nov 2026 ---- */
+Object.assign(window.MENUS,{
+"Arrowhead Grill":{src:"https://www.foodpanda.com.bd/restaurant/tvls/arrowhead-grill",branch:"Banani, Road 11",sec:[
+ ["Steaks",[["Salvador Steak","Tk 1,495"],["Strip Loin Steak","Tk 1,795"],["Filet Mignon","Tk 2,095"],["T-Bone Steak","Tk 2,165"],["Bife de Tira Steak","Tk 2,465"],["Bone-in Rib Eye Steak","Tk 2,745"],["Smoked Brisket","Tk 2,795"],["Filet Mignon Steak","Tk 2,875"]]],
+ ["Chicken & specials",[["Jamaican Chicken","Tk 695"],["Parmesan Chicken","Tk 725"],["Dumbo Chaser Platter (happy hour)","Tk 755"],["Ultra Ranch 1","Tk 995"],["Hungry Ranch","Tk 1,585"],["El Dorado Platter","Tk 5,895"],["Smoked Masterpiece Platter","Tk 5,995"]]],
+ ["Starters & soup",[["Buffalo Wings","Tk 485"],["Poutine","Tk 495"],["Cheese Soup with Bacon","Tk 585"],["Cream of Mushroom","Tk 625"]]],
+ ["Sides, sauces & drinks",[["Pepper or Cheese Sauce","Tk 80"],["Mac & Cheese","Tk 180"],["Especias Rice","Tk 180"],["Lemon Iced Tea","Tk 285"],["Fresh Lemonade","Tk 300"],["Blue Lagoon","Tk 300"]]]]},
+"Steakout":{kind:"partial",src:"https://www.foodpanda.com.bd/restaurant/u7gt/steakout",branch:"Banani, Road 11",note:"Only part of the menu is listed online. Steaks come with two sides and two sauces.",sec:[
+ ["Steaks",[["Pepper Flank","Tk 1,325"],["Mushroom Flank","Tk 1,325"],["Dallas Chaser","Tk 1,485"],["T-Bone","Tk 2,085"],["Denver Steak","Tk 2,085"]]],
+ ["Chicken",[["Braised Moroccan Chicken","Tk 695"],["Chicken Domingo","Tk 695"],["Mexican Chipotle Chicken","Tk 745"]]]]},
+"Texas Flame":{kind:"guide",srcType:"press",srcName:"Dhaka Tribune review",checked:"Aug 2024",src:"https://www.dhakatribune.com/business/353400/texas-flame-a-meat-lover-s-paradise",branch:"Point Eleven, Banani Road 11",sec:[["Price guide",[["A meal, per person","Tk 1,100 – 5,000"]]]]},
+"Steak & Marrow":{kind:"partial",srcType:"press",srcName:"The Business Standard review",checked:"2026",src:"https://www.tbsnews.net/node/1385546",branch:"Tower B11, Banani Road 11",note:"Only the signature platter was priced in the review. It includes hanger and sirloin steak, bone marrow and chicken.",sec:[["Platter",[["Carnivorous Feast platter","Tk 4,895"]]]]},
+"Meat Theory":{kind:"guide",srcType:"press",srcName:"The Business Standard steak round-up",checked:"",src:"https://www.tbsnews.net/node/207673",branch:"Tower B11, Level 14, Banani Road 11",note:"Price from an older review, written when Meat Theory was in Gulshan 1. It has since moved to Banani, so expect higher prices now.",sec:[["Price guide",[["Steak with sides, as reviewed","Tk 1,645"]]]]}
+});
