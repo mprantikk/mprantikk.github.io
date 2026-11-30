@@ -187,11 +187,22 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 .q blockquote p{font-size:1.08rem;line-height:1.55}
 .q blockquote p::before{content:"\201C"}
 .q blockquote p::after{content:"\201D"}
-.q figcaption{color:var(--mut);font-size:.92rem;border-top:1px solid var(--line);padding-top:12px}
+.q figcaption{color:var(--mut);font-size:.92rem;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:14px;align-items:center}
+.av{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--line)}
+.q .tag{display:block;color:var(--ink);font-size:.88rem;margin:1px 0 2px}
 .q figcaption b{display:block;color:var(--ink);font-size:1rem}
 .q-more{grid-column:1 / -1}
 .q-more a{font-weight:600;text-underline-offset:4px}
 
+.cs-org{color:var(--mut);font-weight:600;font-size:.92rem;margin-bottom:4px}
+.cs-2{margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}
+.cmp{display:grid;gap:10px;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.cmp>div{display:grid;grid-template-columns:64px 1fr 80px;gap:14px;align-items:center}
+.cmp span{font-weight:600}
+.cmp b{text-align:right}
+.cbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--fill);border-radius:7px}
+.cbar i.on{background:var(--sun);min-width:8px}
 /* responsive */
 @media (max-width:880px){
   .hero{padding-top:44px}
@@ -231,7 +242,7 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="#main">Masud Parvej</a>
-<nav aria-label="Main"><a href="#case-study">Case study</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a class="nm" href="#research">Research</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#case-study">Case studies</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a class="nm" href="#research">Research</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="main">
@@ -256,8 +267,9 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 </div></div></div>
 
 <section class="sec" id="case-study"><div class="wrap">
-<h2>Case study<small>Revenue benchmarking at Commure</small></h2>
+<h2>Case studies<small>Two problems I solved end to end</small></h2>
 <div>
+<article class="cs"><p class="cs-org">Commure, revenue benchmarking</p>
 <h3 class="cs-t">How we took benchmarking from three days to five hours</h3>
 <ol class="steps">
 <li><h4>The problem</h4><p>Benchmarking one healthcare site's revenue took 24 man-hours. EHR data, extracted data and the final insights were all checked by hand, so every site was slow and every number needed a second look.</p></li>
@@ -266,6 +278,19 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 </ol>
 <figure class="shot"><a href="https://github.com/mprantikk/claims-data-qa-automation" target="_blank" rel="noopener"><img src="assets/work/claims-qa.webp" alt="Claims data QA report: rows checked, rows quarantined, ready rate and a pass or fail status for each integrity rule" width="1200" height="627" loading="lazy"></a>
 <figcaption>A public version of the same QA idea, built on synthetic claims data: 12 integrity checks, bad rows quarantined, and a pass or fail report. <a href="https://github.com/mprantikk/claims-data-qa-automation" target="_blank" rel="noopener">See the code</a></figcaption></figure>
+</article>
+<article class="cs cs-2"><p class="cs-org">Porter, logistics</p>
+<h3 class="cs-t">How 40 people stopped waiting hours for their numbers</h3>
+<ol class="steps">
+<li><h4>The problem</h4><p>Key-metric reports took a couple of hours of manual work each time, for about 40 people across five teams, including sales, leadership, finance and marketing.</p></li>
+<li><h4>What I built</h4><p>I set analytics priorities with management, then built 8+ key-metric dashboards and 100+ reports for those teams, and presented executive reports on trends and predictive analyses.</p></li>
+<li><h4>The result</h4><p>Reports load in under 3 minutes instead of hours, and sales forecast accuracy improved by 30%. The insights also lifted sales force performance and area-wise orders, and made incentive design and new-category planning easier.</p></li>
+</ol>
+<div class="cmp" role="img" aria-label="Report turnaround: a couple of hours before, under 3 minutes after">
+<div><span>Before</span><div class="cbar"><i style="width:100%"></i></div><b>~2 hours</b></div>
+<div><span>After</span><div class="cbar"><i class="on" style="width:2.5%"></i></div><b>&lt;3 min</b></div>
+</div>
+</article>
 </div>
 </div></section>
 
@@ -314,9 +339,9 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 <h2>What managers say</h2>
 <div class="quotes">
 <figure class="q"><blockquote><p>He is not only data-oriented but also has a strong drive to understand business needs and use cases. His ability to bridge data analysis with business objectives makes him a valuable asset to any team.</p></blockquote>
-<figcaption><b>Redwan Rezvi</b>Managed Masud directly at Porter</figcaption></figure>
+<figcaption><img class="av" src="assets/redwan-rezvi.webp" alt="" width="96" height="96" loading="lazy"><span><b>Redwan Rezvi, CMILT</b><span class="tag">Building Uber in Bangladesh</span>Managed Masud directly at Porter</span></figcaption></figure>
 <figure class="q"><blockquote><p>Prantik is one of those rare engineers working in a business/Enabler function. He understands both process and project management well and is able to translate business requirements into working products.</p></blockquote>
-<figcaption><b>Junaid Ahmed</b>Managed Masud directly at ShopUp</figcaption></figure>
+<figcaption><img class="av" src="assets/junaid-ahmed.webp" alt="" width="96" height="96" loading="lazy"><span><b>Junaid Ahmed</b><span class="tag">People &amp; Culture, HR Business Partner</span>Managed Masud directly at ShopUp</span></figcaption></figure>
 <p class="q-more"><a href="https://www.linkedin.com/in/mprantikk/details/recommendations/" target="_blank" rel="noopener">Read all recommendations on LinkedIn</a></p>
 </div>
 </div></section>
