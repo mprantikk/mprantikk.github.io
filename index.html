@@ -28,10 +28,12 @@
 :root{
   --paper:#f5f7fa;--ink:#14213d;--mut:#5b6475;--line:#dde2ea;--panel:#ffffff;
   --blue:#2f5bea;--sun:#ffc93c;--hero:#dbe4f3;--hero-ink:#f5f7fa;
+  --fill:#b1b8c4;--fill2:#979ead;--glass:rgba(245,247,250,.88);
 }
 @media (prefers-color-scheme:dark){:root{
   --paper:#0e1729;--ink:#e8ecf3;--mut:#9aa4b6;--line:#243250;--panel:#14203a;
   --blue:#8aa8ff;--hero:#1b2a4a;--hero-ink:#f5f7fa;
+  --fill:#4f5b74;--fill2:#697389;--glass:rgba(14,23,41,.88);
 }}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -44,7 +46,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .num{font-variant-numeric:tabular-nums}
 
 /* header */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .logo{font-weight:800;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
 .top nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
@@ -76,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .hrs .val{text-align:right;font-weight:700;font-size:1.05rem}
 .cells{display:grid;grid-template-columns:repeat(24,1fr);gap:4px}
 .cells i{height:26px;border-radius:5px;background:var(--line)}
-.cells.before i{background:color-mix(in srgb,var(--ink) 22%,var(--line))}
+.cells.before i{background:var(--fill)}
 .cells.after i.on{background:var(--sun)}
 .day{grid-column:2;display:grid;grid-template-columns:repeat(3,1fr);color:var(--mut);font-size:.82rem}
 .day span{border-left:1.5px solid var(--line);padding-left:6px}
@@ -118,7 +120,7 @@ section.sec{padding:64px 0;border-top:1px solid var(--line)}
 .split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:10px}
 .split i:nth-child(1){flex:50;background:var(--sun)}
 .split i:nth-child(2){flex:40;background:var(--blue)}
-.split i:nth-child(3){flex:10;background:color-mix(in srgb,var(--ink) 35%,var(--line))}
+.split i:nth-child(3){flex:10;background:var(--fill2)}
 .key{display:grid;gap:4px;font-size:.88rem}
 .key span{display:flex;align-items:center;gap:8px}
 .key i{width:10px;height:10px;border-radius:3px;flex:none}
@@ -161,8 +163,7 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 /* responsive */
 @media (max-width:880px){
   .hero{padding-top:44px}
-  .hero .wrap{grid-template-columns:1fr;gap:32px}
-  .portrait{max-width:300px}
+  .hero .wrap{grid-template-columns:1fr 220px;gap:32px;align-items:center}
   .sec .wrap{grid-template-columns:1fr;gap:20px}
   .feat{grid-template-columns:1fr}
   .viz{max-width:420px}
@@ -171,7 +172,12 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 }
 @media (max-width:620px){
   .wrap{padding:0 20px}
-  .top nav{display:none}
+  html{scroll-padding-top:104px}
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .portrait{max-width:300px}
+  .top .wrap{flex-wrap:wrap;height:auto;gap:6px 20px;padding-top:12px;padding-bottom:10px}
+  .top nav{width:100%;gap:14px;padding-bottom:2px}
+  .top nav a{font-size:.86rem;padding:4px 0}
   .job{grid-template-columns:1fr;gap:4px}
   .hrs{display:block}
   .hrs .row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-bottom:14px}
@@ -261,7 +267,7 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 <p>A multi-tenant platform for performance reviews: goals (OKRs), manager reviews, culture scoring and leadership dashboards, rolled into one weighted score per person.</p>
 <p class="stack">JavaScript, Firebase, Chart.js</p>
 <div class="acts"><a class="btn" href="https://staging-perfexio-demo.web.app/" target="_blank" rel="noopener">Try the demo</a><a class="btn ghost" href="https://github.com/mprantikk/perfexio-saas" target="_blank" rel="noopener">Source code</a></div>
-</div><div class="viz"><p class="cap">How a person's score is weighted</p><div class="split" role="img" aria-label="Goals 50%, manager review 40%, culture 10%"><i></i><i></i><i></i></div><div class="key"><span><i style="background:var(--sun)"></i>Goals, 50%</span><span><i style="background:var(--blue)"></i>Manager review, 40%</span><span><i style="background:color-mix(in srgb,var(--ink) 35%,var(--line))"></i>Culture, 10%</span></div></div></article>
+</div><div class="viz"><p class="cap">How a person's score is weighted</p><div class="split" role="img" aria-label="Goals 50%, manager review 40%, culture 10%"><i></i><i></i><i></i></div><div class="key"><span><i style="background:var(--sun)"></i>Goals, 50%</span><span><i style="background:var(--blue)"></i>Manager review, 40%</span><span><i style="background:var(--fill2)"></i>Culture, 10%</span></div></div></article>
 
 <article class="feat"><div>
 <h3>Dhaka Table</h3>
