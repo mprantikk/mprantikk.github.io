@@ -187,7 +187,10 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 .q blockquote p{font-size:1.08rem;line-height:1.55}
 .q blockquote p::before{content:"\201C"}
 .q blockquote p::after{content:"\201D"}
-.q figcaption{color:var(--mut);font-size:.92rem;border-top:1px solid var(--line);padding-top:12px}
+.q figcaption{color:var(--mut);font-size:.92rem;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:14px;align-items:center}
+.av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1rem;background:var(--sun);color:#14213d}
+.av.b{background:var(--blue);color:#fff}
+.q .tag{display:block;color:var(--ink);font-size:.88rem;margin:1px 0 2px}
 .q figcaption b{display:block;color:var(--ink);font-size:1rem}
 .q-more{grid-column:1 / -1}
 .q-more a{font-weight:600;text-underline-offset:4px}
@@ -337,9 +340,9 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 <h2>What managers say</h2>
 <div class="quotes">
 <figure class="q"><blockquote><p>He is not only data-oriented but also has a strong drive to understand business needs and use cases. His ability to bridge data analysis with business objectives makes him a valuable asset to any team.</p></blockquote>
-<figcaption><b>Redwan Rezvi</b>Managed Masud directly at Porter</figcaption></figure>
+<figcaption><span class="av" aria-hidden="true">RR</span><span><b>Redwan Rezvi, CMILT</b><span class="tag">Building Uber in Bangladesh</span>Managed Masud directly at Porter</span></figcaption></figure>
 <figure class="q"><blockquote><p>Prantik is one of those rare engineers working in a business/Enabler function. He understands both process and project management well and is able to translate business requirements into working products.</p></blockquote>
-<figcaption><b>Junaid Ahmed</b>Managed Masud directly at ShopUp</figcaption></figure>
+<figcaption><span class="av b" aria-hidden="true">JA</span><span><b>Junaid Ahmed</b><span class="tag">People &amp; Culture, HR Business Partner</span>Managed Masud directly at ShopUp</span></figcaption></figure>
 <p class="q-more"><a href="https://www.linkedin.com/in/mprantikk/details/recommendations/" target="_blank" rel="noopener">Read all recommendations on LinkedIn</a></p>
 </div>
 </div></section>
