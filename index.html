@@ -205,6 +205,23 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 .cbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
 .cbar i{display:block;height:100%;background:var(--fill);border-radius:7px}
 .cbar i.on{background:var(--sun);min-width:8px}
+.kpi{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.k-label{color:var(--mut);font-weight:600;font-size:.92rem;margin-bottom:2px}
+.k-big{font-size:1.05rem;font-weight:600;color:var(--mut)}
+.k-big .num{font-size:2.4rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;margin-right:6px}
+.bars{display:grid;gap:16px}
+.bar-row{display:grid;grid-template-columns:70px 1fr 190px;gap:16px;align-items:center}
+.b-lbl{font-weight:700}
+.b-track{height:22px;border-radius:11px;background:var(--line);overflow:hidden}
+.b-track i{display:block;height:100%;border-radius:11px}
+.b-old{width:100%;background:var(--fill2)}
+.b-new{width:20.8%;background:var(--sun)}
+.b-val b{display:block;font-size:1.02rem}
+.b-val small{display:block;color:var(--mut);font-size:.85rem}
+.k-foot{margin-top:20px;color:var(--mut);font-size:.95rem}
+.k-foot a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.b-new{animation:grow .9s ease-out .4s backwards}@keyframes grow{from{width:0}}}
+@media (max-width:620px){.bar-row{grid-template-columns:1fr auto;gap:6px 12px}.b-track{grid-column:1 / -1;order:3}.b-val{text-align:right}.k-big .num{font-size:2rem}}
 /* responsive */
 @media (max-width:880px){
   .hero{padding-top:44px}
@@ -259,13 +276,16 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 </div></div>
 
 <div class="strip"><div class="wrap"><div class="card">
-<h2>What one benchmark used to cost</h2>
-<p class="lede">Benchmarking revenue for one healthcare site at Commure took 24 man-hours, three working days. With scraped EHR data, Python cleaning and GPT-assisted QA it now takes 5.</p>
-<div class="hrs" role="img" aria-label="Before: 24 man-hours per site. Now: 5 man-hours per site.">
-<div class="row"><span class="lbl">Before</span><div class="cells before" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="val num">24 h</span></div>
-<div class="row"><span class="lbl">Now</span><div class="cells after" aria-hidden="true"><i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="on" style="--i:3"></i><i class="on" style="--i:4"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="val num">5 h</span></div>
-<div class="day" aria-hidden="true"><span>Day 1</span><span>Day 2</span><span>Day 3</span></div>
+<div class="kpi"><div>
+<p class="k-label">Revenue benchmarking at Commure</p>
+<h2>Time to benchmark one healthcare site</h2>
 </div>
+<p class="k-big"><span class="num">79%</span> less time per site</p></div>
+<div class="bars" role="img" aria-label="Before: 24 man-hours, about three working days. Now: 5 man-hours.">
+<div class="bar-row"><span class="b-lbl">Before</span><div class="b-track"><i class="b-old"></i></div><span class="b-val"><b class="num">24 man-hours</b><small>about 3 working days</small></span></div>
+<div class="bar-row"><span class="b-lbl">Now</span><div class="b-track"><i class="b-new"></i></div><span class="b-val"><b class="num">5 man-hours</b><small>under 1 working day</small></span></div>
+</div>
+<p class="k-foot">How: scraped EHR data, Python cleaning and GPT-assisted QA. 400+ sites benchmarked since. <a href="#case-study">Read the case study</a></p>
 </div></div></div>
 
 <section class="sec" id="case-study"><div class="wrap">
