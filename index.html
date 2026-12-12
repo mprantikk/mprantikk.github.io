@@ -201,10 +201,9 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 .shot a:hover img{border-color:var(--blue)}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px;margin-bottom:10px}
 .gallery .wide{grid-column:1 / -1}
-.quotes{columns:2;column-gap:18px}
-.quotes .q{break-inside:avoid;margin:0 0 18px;padding:18px 18px 16px;gap:14px}
-.quotes .q-more{column-span:all;margin-top:4px}
-@media (max-width:760px){.quotes{columns:1}}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.quotes .q{padding:18px 18px 16px;gap:14px}
+@media (max-width:760px){.quotes{grid-template-columns:1fr}}
 .q blockquote p+p{margin-top:.6em}
 .q{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .q blockquote p{font-size:.93rem;line-height:1.55}
@@ -386,13 +385,13 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 <section class="sec" id="recommendations"><div class="wrap">
 <h2>What colleagues say</h2>
 <div class="quotes">
-<figure class="q"><blockquote><p>Prantik is one of those rare engineers working in a business/Enabler function. He understands both process and project management well and is able to translate business requirements into working products. He is also good with data analysis and visualization. Prantik has had significant contributions in my team in achieving a digital HR goal. He will be a good resource for any function working with processes and data.</p></blockquote>
+<figure class="q"><blockquote><p>Prantik is one of those rare engineers working in a business/Enabler function. He understands both process and project management well and is able to translate business requirements into working products.</p></blockquote>
 <figcaption><img class="av" src="assets/junaid-ahmed.webp" alt="" width="96" height="96" loading="lazy"><span><b><a href="https://www.linkedin.com/in/junaid-ahmed1858/" target="_blank" rel="noopener">Junaid Ahmed</a></b><span class="tag">People &amp; Culture, HR Business Partner</span>Managed Masud directly at ShopUp</span></figcaption></figure>
-<figure class="q"><blockquote><p>I highly recommend Masud, who is currently working as an Senior Analyst at Porter. He is not only data-oriented but also has a strong drive to understand business needs and use cases. Masud demonstrates a solid grasp of analytics and exceptional analytical skills, consistently delivering high-quality insights. He has successfully completed several major projects on time, always showing great attention to detail. His ability to bridge data analysis with business objectives makes him a valuable asset to any team.</p></blockquote>
+<figure class="q"><blockquote><p>He is not only data-oriented but also has a strong drive to understand business needs and use cases. Masud demonstrates a solid grasp of analytics and exceptional analytical skills, consistently delivering high-quality insights.</p></blockquote>
 <figcaption><img class="av" src="assets/redwan-rezvi.webp" alt="" width="96" height="96" loading="lazy"><span><b><a href="https://www.linkedin.com/in/redwanrezvi/" target="_blank" rel="noopener">Redwan Rezvi, CMILT</a></b><span class="tag">Building Uber in Bangladesh</span>Managed Masud directly at Porter</span></figcaption></figure>
-<figure class="q"><blockquote><p>I had the pleasure of working with Prantik, and I can confidently say that he is one of the most capable Business Analysts I have worked with.</p><p>Prantik has an exceptional ability to turn unstructured and scattered data into meaningful, well-organized insights that are easy for business stakeholders to understand and act upon. What sets him apart is not just his technical ability to work with data, but his strong understanding of business problems. He knows how to identify the right data points, determine what information the business needs, and present data in a way that supports better decision-making and problem-solving.</p><p>Beyond his professional capabilities, Prantik is one of the most humble, honest, and approachable colleagues I have had the opportunity to work with. Having started working with him earlier in his career, it was particularly rewarding to witness how quickly he learned, adapted, and grew over time.</p><p>I highly recommend Prantik for any Business Analyst role. He brings together strong analytical capabilities, business acumen, a growth mindset, and an outstanding work ethic.</p></blockquote>
+<figure class="q"><blockquote><p>Prantik has an exceptional ability to turn unstructured and scattered data into meaningful, well-organized insights that are easy for business stakeholders to understand and act upon. I highly recommend Prantik for any Business Analyst role.</p></blockquote>
 <figcaption><img class="av" src="assets/mubtasin-kabir.webp" alt="" width="96" height="96" loading="lazy"><span><b><a href="https://www.linkedin.com/in/ritun-mubtasin-kabir" target="_blank" rel="noopener">Mubtasin Kabir, SHRM-CP</a></b><span class="tag">HR Business Partner at Avery Dennison</span>Senior colleague at ShopUp</span></figcaption></figure>
-<figure class="q"><blockquote><p>To my knowledge, Prantik is a very energetic, young professional who is capable of handling huge stress. With his calmness he can bring best result out of any situation. Personally he is well behaved and humble. I wish best of luck for his professional career.</p></blockquote>
+<figure class="q"><blockquote><p>To my knowledge, Prantik is a very energetic, young professional who is capable of handling huge stress. With his calmness he can bring best result out of any situation.</p></blockquote>
 <figcaption><img class="av" src="assets/mamun-chowdhury.webp" alt="" width="96" height="96" loading="lazy"><span><b>Mohammad Mamun Chowdhury</b><span class="tag">Head of Supply Chain at Rahimafrooz</span>Mentored Masud at Mind Mapper Bangladesh</span></figcaption></figure>
 <p class="q-more"><a href="https://www.linkedin.com/in/mprantikk/details/recommendations/" target="_blank" rel="noopener">Read all recommendations on LinkedIn</a></p>
 </div>
