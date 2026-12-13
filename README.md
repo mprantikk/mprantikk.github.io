@@ -39,5 +39,5 @@ It showcases my experience in **Data Analytics, Data Engineering, Revenue Cycle 
 mprantikk.github.io/
 ├── index.html        # Main landing page code (Styles + Layout + Interactive JS)
 ├── masud.png         # Transparent portrait cutout
-├── social-card.png   # Open Graph social preview card for LinkedIn/Twitter
+├── social-card-signature.png   # Open Graph social preview card for LinkedIn/Twitter
 └── README.md         # Repository documentation
