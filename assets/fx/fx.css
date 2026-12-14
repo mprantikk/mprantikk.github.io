@@ -69,3 +69,27 @@ html.venom-engaged,html.venom-engaged *{cursor:none!important}
 html.near-contact .venom-hit,html.near-contact .venom-frame{opacity:0;pointer-events:none}
 @media (hover:none),(pointer:coarse){.venom-frame{display:none}.venom-hit{height:48px;font-size:15.5px;padding:0 22px}}
 @media print{.venom-hit,.venom-frame,.cur{display:none}}
+
+/* ===== Commure-style badge: black woven lanyard, graphite holder ===== */
+.lanyard__strap{stroke:#121316;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.lanyard__text{fill:rgba(236,238,242,.62)}
+.lanyard__pin{fill:#121316;stroke:#6b6f78}
+:root[data-theme="dark"] .lanyard__strap{stroke:#05060a}
+:root[data-theme="dark"] .lanyard__pin{fill:#05060a;stroke:#8a8f99}
+.idcard__clip{background:linear-gradient(90deg,#1b1c20,#55585f 45%,#2a2c31 60%,#0f1013);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+.idcard__clip span{border-color:#0c0d10}
+.idcard__inner{color:#eef0f4;
+  background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.10),transparent 55%),linear-gradient(180deg,#2b2e34 0%,#17181c 55%,#0b0c0f 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 1px 0 rgba(255,255,255,.18) inset,0 30px 60px -22px rgba(0,0,0,.6),0 10px 20px -12px rgba(0,0,0,.5)}
+.idcard__inner::before,.idcard__inner::after{display:none}
+.idcard__slot{background:#050608;box-shadow:inset 0 2px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08)}
+.idcard__head{color:rgba(238,240,244,.55)}
+.idcard__live{color:rgba(238,240,244,.8)}
+.idcard__live i{background:#7be0c3}
+.idcard__photo{background:linear-gradient(180deg,#9a9ea7,#6d717a)}
+.idcard__corner{border-color:rgba(255,255,255,.55)}
+.idcard__role{color:rgba(238,240,244,.62)}
+.idcard__name{color:#fff}
+.idcard__code{color:rgba(238,240,244,.4)}
+.idcard__bars{background:repeating-linear-gradient(90deg,rgba(238,240,244,.85) 0 2px,transparent 2px 3px,rgba(238,240,244,.85) 3px 4px,transparent 4px 7px,rgba(238,240,244,.85) 7px 10px,transparent 10px 11px)}
+.idcard__holo{mix-blend-mode:screen;opacity:.35;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.18) 42%,rgba(170,190,255,.14) 52%,transparent 68%);background-size:250% 250%}
