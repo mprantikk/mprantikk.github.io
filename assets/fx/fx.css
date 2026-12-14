@@ -1,0 +1,71 @@
+/* Portfolio effects: hanging ID card, cursor ring, floating "let's talk" button.
+   Adapted from github.com/zzfahh/portfolio-effects (MIT). Navy, ivory and gold only. */
+:root{--fx-gold:#b8924a;--fx-ivory:#fbf8f2;--fx-ink:#14213d}
+:root[data-theme="dark"]{--fx-gold:#cfae6b}
+
+/* ===== Hanging ID card ===== */
+.idstage{position:relative;height:500px;z-index:6}
+.idstage .lanyard{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lanyard__strap{fill:none;stroke:var(--fx-gold);stroke-width:20;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 10px rgba(20,33,61,.25))}
+.lanyard__pin{fill:var(--fx-ink);stroke:var(--fx-gold);stroke-width:3}
+:root[data-theme="dark"] .lanyard__pin{fill:#e8ecf3}
+.lanyard__text{font:600 9.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;fill:rgba(20,33,61,.82);dominant-baseline:central}
+.idcard{position:absolute;top:0;left:0;width:240px;height:345px;transform-origin:0 0;will-change:transform;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;visibility:hidden}
+.idcard.ready{visibility:visible}
+.idcard.dragging{cursor:grabbing}
+.idcard__inner{position:absolute;inset:0;border-radius:20px;padding:32px 17px 15px;overflow:hidden;display:flex;flex-direction:column;color:var(--fx-ink);
+  background:radial-gradient(120% 80% at 0% 0%,#fff 0%,transparent 60%),var(--fx-ivory);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(20,33,61,.06) inset,0 30px 60px -22px rgba(20,33,61,.55),0 10px 20px -12px rgba(20,33,61,.4)}
+.idcard__inner::before,.idcard__inner::after{content:"";position:absolute;top:40px;bottom:40px;width:6px;background:radial-gradient(circle,rgba(20,33,61,.13) 2px,transparent 2.5px) 0 0/6px 12px repeat-y}
+.idcard__inner::before{right:6px}.idcard__inner::after{left:6px}
+.idcard__slot{position:absolute;top:12px;left:50%;width:44px;height:9px;margin-left:-22px;border-radius:9px;background:#d9dde6;box-shadow:inset 0 2px 3px rgba(20,33,61,.35)}
+.idcard__clip{position:absolute;top:-26px;left:50%;width:30px;height:40px;margin-left:-15px;z-index:3;border-radius:6px 6px 8px 8px;background:linear-gradient(90deg,#8d8a85,#e9e6e1 45%,#a9a6a0 60%,#6f6c68);box-shadow:0 4px 6px rgba(0,0,0,.3)}
+.idcard__clip span{position:absolute;left:50%;bottom:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:3px solid #5d5a56}
+.idcard__head{display:flex;justify-content:space-between;align-items:center;font:600 9.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:rgba(20,33,61,.55);margin-bottom:10px;padding:0 4px}
+.idcard__live{display:inline-flex;align-items:center;gap:5px;color:#8a6420}
+.idcard__live i{width:6px;height:6px;border-radius:50%;background:var(--fx-gold);animation:fxblink 1.2s infinite}
+@keyframes fxblink{50%{opacity:.25}}
+.idcard__photo{position:relative;flex:1;min-height:0;border-radius:13px;overflow:hidden;background:radial-gradient(90% 70% at 50% 100%,rgba(184,146,74,.35),transparent 70%),linear-gradient(180deg,#e7ecf5,#d3dbea)}
+.idcard__photo img{position:absolute;left:50%;bottom:0;width:118%;max-width:none;transform:translateX(-50%);pointer-events:none}
+.idcard__corner{position:absolute;width:12px;height:12px;border:2px solid rgba(20,33,61,.5)}
+.idcard .tl{top:8px;left:8px;border-right:0;border-bottom:0}.idcard .tr{top:8px;right:8px;border-left:0;border-bottom:0}
+.idcard .bl{bottom:8px;left:8px;border-right:0;border-top:0}.idcard .br{bottom:8px;right:8px;border-left:0;border-top:0}
+.idcard__role{font:600 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a6420;margin-top:13px;padding:0 4px}
+.idcard__name{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;padding:3px 4px 0}
+.idcard__foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding:0 4px}
+.idcard__code{font:600 8.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;color:rgba(20,33,61,.45)}
+.idcard__bars{width:66px;height:17px;opacity:.75;background:repeating-linear-gradient(90deg,var(--fx-ink) 0 2px,transparent 2px 3px,var(--fx-ink) 3px 4px,transparent 4px 7px,var(--fx-ink) 7px 10px,transparent 10px 11px)}
+.idcard__holo{position:absolute;inset:0;pointer-events:none;border-radius:inherit;mix-blend-mode:soft-light;opacity:.7;background:linear-gradient(115deg,transparent 22%,rgba(207,174,107,.45) 38%,rgba(138,168,255,.35) 50%,rgba(255,255,255,.5) 58%,transparent 72%);background-size:250% 250%;background-position:var(--gx,50%) var(--gy,50%)}
+.idhint{position:absolute;font:600 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);transform:translateX(-50%);white-space:nowrap;transition:opacity .6s;opacity:0;pointer-events:none}
+.idhint.show{opacity:1}
+.idstage noscript img{border-radius:28px 28px 28px 4px;background:var(--hero)}
+@media (max-width:880px){.idstage{height:440px}.idcard{width:200px;height:290px}.idcard__name{font-size:25px}.idcard__inner{padding:30px 14px 13px}}
+@media (max-width:620px){.idstage{height:400px;max-width:340px;margin:0 auto;width:100%}.idcard{width:210px;height:300px}}
+
+/* ===== Cursor follower ring (desktop only) ===== */
+.cur{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .3s}
+.cur.on{opacity:1}
+.cur__dot{position:fixed;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--ink)}
+.cur__ring,.cur__halo{position:fixed;left:0;top:0;border-radius:50%}
+.cur__ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);transition:width .25s,height .25s,margin .25s,border-color .25s,box-shadow .25s}
+.cur__halo{width:40px;height:40px;margin:-20px 0 0 -20px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.cur.hot .cur__ring{width:56px;height:56px;margin:-28px 0 0 -28px;border-color:var(--fx-gold);box-shadow:0 0 18px color-mix(in srgb,var(--fx-gold) 45%,transparent)}
+.cur.hide{opacity:0!important}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cur{display:none}}
+
+/* ===== Floating "let's talk" button (3D on computers, simple pill elsewhere) ===== */
+:root{--collab-y:clamp(56px,9vh,92px);--venom-w:680px;--venom-h:560px}
+.venom-frame{position:fixed;left:50%;z-index:70;width:min(var(--venom-w),100vw);height:var(--venom-h);bottom:calc(var(--collab-y) - var(--venom-h)/2);transform:translateX(-50%);border:0;background:transparent;pointer-events:none;opacity:0;transition:opacity .8s;
+  -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+html.goo-ready .venom-frame{opacity:1}
+.venom-hit{position:fixed;z-index:71;left:50%;bottom:var(--collab-y);transform:translate(-50%,50%);display:grid;place-items:center;height:54px;padding:0 28px;border-radius:999px;text-decoration:none;
+  color:#ecebe8;font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap;
+  background:radial-gradient(60% 50% at 50% 110%,rgba(255,255,255,.16),transparent 70%),linear-gradient(180deg,#3a3a3a 0%,#111 24%,#000 58%,#0b0b0b 82%,#262626 100%);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -1.5px 1px rgba(255,255,255,.18),inset 0 0 0 1.5px #000,0 0 0 1px rgba(184,146,74,.35),0 16px 30px -10px rgba(20,33,61,.55);
+  transition:transform .4s,opacity .4s}
+.venom-hit:hover{transform:translate(-50%,50%) translateY(-3px) scale(1.03)}
+html.goo-ready .venom-hit{bottom:auto;transform:none;padding:0;color:transparent;background:transparent;box-shadow:none}
+html.venom-engaged,html.venom-engaged *{cursor:none!important}
+html.near-contact .venom-hit,html.near-contact .venom-frame{opacity:0;pointer-events:none}
+@media (hover:none),(pointer:coarse){.venom-frame{display:none}.venom-hit{height:48px;font-size:15.5px;padding:0 22px}}
+@media print{.venom-hit,.venom-frame,.cur{display:none}}
