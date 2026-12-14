@@ -53,22 +53,29 @@
 .cur.hide{opacity:0!important}
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cur{display:none}}
 
-/* ===== Floating "let's talk" button (3D on computers, simple pill elsewhere) ===== */
-:root{--collab-y:clamp(56px,9vh,92px);--venom-w:680px;--venom-h:560px}
-.venom-frame{position:fixed;left:50%;z-index:70;width:min(var(--venom-w),100vw);height:var(--venom-h);bottom:calc(var(--collab-y) - var(--venom-h)/2);transform:translateX(-50%);border:0;background:transparent;pointer-events:none;opacity:0;transition:opacity .8s;
-  -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
-html.goo-ready .venom-frame{opacity:1}
-.venom-hit{position:fixed;z-index:71;left:50%;bottom:var(--collab-y);transform:translate(-50%,50%);display:grid;place-items:center;height:54px;padding:0 28px;border-radius:999px;text-decoration:none;
-  color:#ecebe8;font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap;
-  background:radial-gradient(60% 50% at 50% 110%,rgba(255,255,255,.16),transparent 70%),linear-gradient(180deg,#3a3a3a 0%,#111 24%,#000 58%,#0b0b0b 82%,#262626 100%);
-  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -1.5px 1px rgba(255,255,255,.18),inset 0 0 0 1.5px #000,0 0 0 1px rgba(184,146,74,.35),0 16px 30px -10px rgba(20,33,61,.55);
-  transition:transform .4s,opacity .4s}
-.venom-hit:hover{transform:translate(-50%,50%) translateY(-3px) scale(1.03)}
-html.goo-ready .venom-hit{bottom:auto;transform:none;padding:0;color:transparent;background:transparent;box-shadow:none}
-html.venom-engaged,html.venom-engaged *{cursor:none!important}
-html.near-contact .venom-hit,html.near-contact .venom-frame{opacity:0;pointer-events:none}
-@media (hover:none),(pointer:coarse){.venom-frame{display:none}.venom-hit{height:48px;font-size:15.5px;padding:0 22px}}
-@media print{.venom-hit,.venom-frame,.cur{display:none}}
+/* ===== Floating "Let's talk" button: navy pill, gold sheen, gentle magnetic pull ===== */
+.talk{position:fixed;z-index:40;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,28px);display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 16px;border-radius:999px;overflow:hidden;
+  text-decoration:none;color:#f5f1e8;font-weight:600;font-size:.96rem;letter-spacing:-.005em;white-space:nowrap;
+  background:linear-gradient(180deg,#1d2c4f,#14213d);border:1px solid color-mix(in srgb,var(--fx-gold) 45%,transparent);
+  box-shadow:0 10px 26px -12px rgba(20,33,61,.55),0 2px 6px -2px rgba(20,33,61,.25);
+  transform:translate(var(--mx,0px),calc(var(--my,0px) + 14px));opacity:0;pointer-events:none;
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .3s ease}
+html.past-hero .talk{opacity:1;pointer-events:auto;transform:translate(var(--mx,0px),var(--my,0px))}
+html.near-contact .talk{opacity:0;pointer-events:none}
+.talk::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(232,206,150,.28) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.talk__dot{width:7px;height:7px;border-radius:50%;background:var(--fx-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--fx-gold) 22%,transparent)}
+.talk__arrow{width:16px;height:16px;color:var(--fx-gold);transition:transform .3s ease}
+.talk:hover{border-color:var(--fx-gold);box-shadow:0 14px 30px -12px rgba(20,33,61,.6),0 0 0 4px color-mix(in srgb,var(--fx-gold) 14%,transparent)}
+.talk:hover .talk__arrow{transform:translateX(3px)}
+.talk:focus-visible{outline:2px solid var(--fx-gold);outline-offset:3px}
+:root[data-theme="dark"] .talk{background:linear-gradient(180deg,#f8f5ee,#ece6d8);color:#14213d;box-shadow:0 10px 26px -12px rgba(0,0,0,.7)}
+@media (prefers-reduced-motion:no-preference){
+  .talk::before{animation:talkSheen 7s ease-in-out 2s infinite}
+  @keyframes talkSheen{0%,82%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+}
+@media (prefers-reduced-motion:reduce){.talk{transition:opacity .2s}}
+@media (max-width:620px){.talk{height:44px;padding:0 15px 0 14px;font-size:.92rem}}
+@media print{.talk,.cur{display:none}}
 
 /* ===== Commure-style badge: black woven lanyard, graphite holder ===== */
 .lanyard__strap{stroke:#121316;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}

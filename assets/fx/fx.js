@@ -1,6 +1,6 @@
 /* Portfolio effects: hanging ID card, cursor ring, floating "let's talk" button.
    Adapted from github.com/zzfahh/portfolio-effects by Jaman Mahi (MIT).
-   3D button: Venom Button by exteestudio (MIT), see collab/LICENSE. */
+*/
 (function () {
   "use strict";
   var CONFIG = {
@@ -180,76 +180,43 @@
       idle = 0; if (!raf) raf = requestAnimationFrame(tick);
     }, { passive: true });
     document.documentElement.addEventListener("pointerleave", function () { el.classList.remove("on"); });
-    var mo = new MutationObserver(function () { el.classList.toggle("hide", document.documentElement.classList.contains("venom-engaged")); });
+    var mo = new MutationObserver(function () { el.classList.toggle("hide", document.documentElement.classList.contains("no-cursor-fx")); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   })();
 
   /* ================= 3. Floating "let's talk" button ================= */
   (function collab() {
     var hit = document.createElement("a");
-    hit.className = "venom-hit"; hit.href = CONFIG.collabLink; hit.textContent = CONFIG.collabLabel;
+    hit.className = "talk"; hit.href = CONFIG.collabLink;
     hit.setAttribute("aria-label", "Let's talk: go to contact details");
+    hit.innerHTML = '<span class="talk__dot" aria-hidden="true"></span><span class="talk__t">Let’s talk</span>' +
+      '<svg class="talk__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     document.body.appendChild(hit);
+    var root = document.documentElement;
 
-    // hide the floating button once the contact section is on screen (it has its own buttons)
-    var contact = document.getElementById("contact");
-    if (contact && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) {
-        document.documentElement.classList.toggle("near-contact", en[0].isIntersecting);
-      }, { rootMargin: "0px 0px -20% 0px" }).observe(contact);
-    }
+    // show after the hero, hide once the contact section is on screen
+    var hero = document.querySelector(".hero"), contact = document.getElementById("contact");
+    if ("IntersectionObserver" in window) {
+      if (hero) new IntersectionObserver(function (en) { root.classList.toggle("past-hero", !en[0].isIntersecting); }).observe(hero);
+      else root.classList.add("past-hero");
+      if (contact) new IntersectionObserver(function (en) { root.classList.toggle("near-contact", en[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }).observe(contact);
+    } else root.classList.add("past-hero");
+
+    // gentle magnetic pull on computers
     if (!finePointer || reduceMotion) return;
-
-    var frame = document.createElement("iframe");
-    frame.className = "venom-frame"; frame.title = "Let's talk button"; frame.setAttribute("aria-hidden", "true"); frame.tabIndex = -1;
-    document.body.appendChild(frame);
-    var geo = null, ready = false, rect = null;
-    var SLOW = "fx-goo-slow";
-    try { if (localStorage.getItem(SLOW) === "1") { frame.remove(); return; } } catch (e) {}
-
-    function gpuFastEnough() {
-      try {
-        var w = frame.contentWindow, v = w.VenomButton, cv = w.document.getElementById("stage");
-        var probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-        var sync = function () { probe.drawImage(cv, 0, 0, 1, 1); probe.getImageData(0, 0, 1, 1); };
-        v._debug.paused = true; sync();
-        var t = [];
-        for (var i = 0; i < 5; i++) { var s = performance.now(); v._debug.advance(1 / 240); sync(); t.push(performance.now() - s); }
-        v._debug.paused = false;
-        t.sort(function (a, b) { return a - b; });
-        return t[2] < 10;
-      } catch (e) { return false; }
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    function loop() {
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      hit.style.setProperty("--mx", cx.toFixed(2) + "px"); hit.style.setProperty("--my", cy.toFixed(2) + "px");
+      raf = (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) ? requestAnimationFrame(loop) : 0;
     }
-    function measure() { rect = frame.getBoundingClientRect(); }
-    function place() {
-      if (!geo || !ready) return;
-      measure();
-      hit.style.left = (rect.left + geo.cx - geo.hw) + "px"; hit.style.top = (rect.top + geo.cy - geo.hh) + "px";
-      hit.style.width = (geo.hw * 2) + "px"; hit.style.height = (geo.hh * 2) + "px";
-    }
-    function send(t, e) {
-      if (!ready || !rect || !frame.contentWindow) return;
-      frame.contentWindow.postMessage({ venom: "ptr", t: t, x: e ? e.clientX - rect.left : 0, y: e ? e.clientY - rect.top : 0, pt: e ? e.pointerType : "mouse" }, "*");
-    }
-    addEventListener("pointermove", function (e) { send("move", e); }, { passive: true });
-    addEventListener("pointerdown", function (e) { send("down", e); }, { passive: true });
-    addEventListener("pointerup", function (e) { send("up", e); }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", function () { send("leave"); });
-    addEventListener("blur", function () { send("leave"); });
-    addEventListener("resize", function () { measure(); send("layout"); place(); });
-    addEventListener("message", function (m) {
-      if (m.source !== frame.contentWindow || !m.data) return;
-      var d = m.data;
-      if (d.venom === "layout") { geo = d; place(); }
-      if (d.venom === "ready") setTimeout(function () {
-        if (!gpuFastEnough()) { frame.remove(); try { localStorage.setItem(SLOW, "1"); } catch (e) {} return; }
-        ready = true; measure(); document.documentElement.classList.add("goo-ready"); place();
-      }, 400);
-      if (d.venom === "engaged") document.documentElement.classList.toggle("venom-engaged", !!d.on);
-    });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) send("leave"); });
-    var go = function () { frame.src = "collab/venom.html?label=" + encodeURIComponent(CONFIG.collabLabel); };
-    setTimeout(function () { ("requestIdleCallback" in window) ? requestIdleCallback(go, { timeout: 3000 }) : go(); }, 3500);
+    addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var r = hit.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var d = Math.hypot(dx, dy), R = 120;
+      if (d < R) { var k = (1 - d / R) * 0.35; tx = dx * k; ty = dy * k; } else { tx = 0; ty = 0; }
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
   })();
 })();
 
