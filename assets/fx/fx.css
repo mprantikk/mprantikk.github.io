@@ -26,7 +26,7 @@
 .idcard__live i{width:6px;height:6px;border-radius:50%;background:var(--fx-gold);animation:fxblink 1.2s infinite}
 @keyframes fxblink{50%{opacity:.25}}
 .idcard__photo{position:relative;flex:1;min-height:0;border-radius:13px;overflow:hidden;background:radial-gradient(90% 70% at 50% 100%,rgba(184,146,74,.35),transparent 70%),linear-gradient(180deg,#e7ecf5,#d3dbea)}
-.idcard__photo img{position:absolute;left:50%;bottom:0;width:118%;max-width:none;transform:translateX(-50%);pointer-events:none}
+.idcard__photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 8%;pointer-events:none}
 .idcard__corner{position:absolute;width:12px;height:12px;border:2px solid rgba(20,33,61,.5)}
 .idcard .tl{top:8px;left:8px;border-right:0;border-bottom:0}.idcard .tr{top:8px;right:8px;border-left:0;border-bottom:0}
 .idcard .bl{bottom:8px;left:8px;border-right:0;border-top:0}.idcard .br{bottom:8px;right:8px;border-left:0;border-top:0}
@@ -40,7 +40,7 @@
 .idhint.show{opacity:1}
 .idstage noscript img{border-radius:28px 28px 28px 4px;background:var(--hero)}
 @media (max-width:880px){.idstage{height:440px}.idcard{width:200px;height:290px}.idcard__name{font-size:25px}.idcard__inner{padding:30px 14px 13px}}
-@media (max-width:620px){.idstage{height:400px;max-width:340px;margin:0 auto;width:100%}.idcard{width:210px;height:300px}}
+@media (max-width:620px){.idstage{height:400px;margin-top:8px;max-width:340px;margin:0 auto;width:100%}.idcard{width:210px;height:300px}}
 
 /* ===== Cursor follower ring (desktop only) ===== */
 .cur{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .3s}

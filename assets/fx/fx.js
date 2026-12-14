@@ -101,7 +101,7 @@
       inner.style.transform = "perspective(900px) rotateY(" + ry + "deg) rotateX(" + rx + "deg)";
       holo.style.setProperty("--gx", (50 + ry * 1.5 + Math.atan2(ay, ax) * 60) + "%");
       holo.style.setProperty("--gy", (50 + rx * 1.5) + "%");
-      var d = "M " + pts[0].x + " " + (pts[0].y - 60) + " L " + pts[0].x + " " + pts[0].y;
+      var d = "M " + pts[0].x + " " + (pts[0].y - (LIFT < 10 ? 0 : 60)) + " L " + pts[0].x + " " + pts[0].y;
       for (var i = 1; i < SEGMENTS; i++) d += " Q " + pts[i].x + " " + pts[i].y + " " + (pts[i].x + pts[i+1].x) / 2 + " " + (pts[i].y + pts[i+1].y) / 2;
       d += " L " + pts[SEGMENTS].x + " " + (pts[SEGMENTS].y + 6);
       strap.setAttribute("d", d);
