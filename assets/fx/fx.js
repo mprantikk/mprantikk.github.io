@@ -252,3 +252,48 @@
     setTimeout(function () { ("requestIdleCallback" in window) ? requestIdleCallback(go, { timeout: 3000 }) : go(); }, 3500);
   })();
 })();
+
+/* Gentle extras: scroll progress, tucking header, pipeline steps, copy email */
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar=document.querySelector(".sprog i"),top=document.querySelector(".top");
+  var lastY=window.scrollY,ticking=false;
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    if(bar)bar.style.transform="scaleX("+(h>0?Math.min(1,y/h):0)+")";
+    if(top){
+      var inNav=top.contains(document.activeElement);
+      if(y>140&&y>lastY+4&&!inNav)top.classList.add("tuck");
+      else if(y<lastY-4||y<=140)top.classList.remove("tuck");
+    }
+    lastY=y;ticking=false;
+  }
+  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  addEventListener("resize",onScroll);
+  if(top)top.addEventListener("focusin",function(){top.classList.remove("tuck")});
+  onScroll();
+
+  var pipe=document.querySelector(".pipe");
+  if(pipe){
+    var steps=[].slice.call(pipe.children);
+    if(reduce||!("IntersectionObserver" in window)){document.documentElement.classList.add("no-pipe");steps.forEach(function(s){s.classList.add("on")})}
+    else{
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}});
+        var n=steps.filter(function(s){return s.classList.contains("on")}).length;
+        pipe.style.setProperty("--fill",n<=1?0:(n-1)/(steps.length-1));
+      },{rootMargin:"0px 0px -22% 0px",threshold:.6});
+      steps.forEach(function(s){io.observe(s)});
+    }
+  }
+
+  document.querySelectorAll(".copymail").forEach(function(b){
+    var t=b.querySelector(".copymail__t"),txt=b.getAttribute("data-copy"),timer;
+    b.addEventListener("click",function(){
+      function ok(){b.classList.add("done");t.textContent="Copied";clearTimeout(timer);timer=setTimeout(function(){b.classList.remove("done");t.textContent="Copy email"},2000)}
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();
+      function fallback(){var a=document.createElement("textarea");a.value=txt;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+    });
+    b.setAttribute("aria-live","polite");
+  });
+})();

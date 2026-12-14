@@ -93,3 +93,58 @@ html.near-contact .venom-hit,html.near-contact .venom-frame{opacity:0;pointer-ev
 .idcard__code{color:rgba(238,240,244,.4)}
 .idcard__bars{background:repeating-linear-gradient(90deg,rgba(238,240,244,.85) 0 2px,transparent 2px 3px,rgba(238,240,244,.85) 3px 4px,transparent 4px 7px,rgba(238,240,244,.85) 7px 10px,transparent 10px 11px)}
 .idcard__holo{mix-blend-mode:screen;opacity:.35;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.18) 42%,rgba(170,190,255,.14) 52%,transparent 68%);background-size:250% 250%}
+
+/* ---------- Gentle extras: progress, availability, skills strip, pipeline, copy email, header ---------- */
+.sprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;pointer-events:none}
+.sprog i{display:block;height:100%;background:var(--fx-gold);transform-origin:0 50%;transform:scaleX(0)}
+
+.avail{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 11px;margin-bottom:18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--mut);font-size:.88rem;font-weight:600}
+.avail i{position:relative;width:8px;height:8px;border-radius:50%;background:#2f9e7a;flex:none}
+:root[data-theme="dark"] .avail i{background:#7be0c3}
+@media (prefers-reduced-motion:no-preference){
+  .avail i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:availPulse 2.6s ease-out infinite}
+  @keyframes availPulse{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.8);opacity:0}}
+}
+
+.mq{display:flex;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:28px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq__track{display:flex;flex:none;gap:0;list-style:none;margin:0;padding:0}
+.mq__track li{display:flex;align-items:center;white-space:nowrap;color:var(--mut);font-weight:600;font-size:.95rem;padding:0 0 0 44px}
+.mq__track li::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--fx-gold);margin-left:44px;opacity:.8}
+@media (prefers-reduced-motion:no-preference){
+  .mq__track{animation:mq 46s linear infinite}
+  .mq:hover .mq__track{animation-play-state:paused}
+  @keyframes mq{to{transform:translateX(-100%)}}
+}
+@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none}.mq__track{flex-wrap:wrap;justify-content:center;row-gap:8px}.mq__track[aria-hidden]{display:none}}
+
+.pipe{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative;margin-top:8px;--fill:0}
+.pipe::before,.pipe::after{content:"";position:absolute;top:9px;left:9px;right:calc(25% - 29px);height:2px;background:var(--line)}
+.pipe::after{background:var(--fx-gold);transform-origin:0 50%;transform:scaleX(var(--fill));transition:transform .5s ease}
+.pipe li{position:relative;z-index:1}
+.pipe__dot{display:block;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--paper);margin-bottom:16px;transition:border-color .4s ease,background-color .4s ease,box-shadow .4s ease}
+.pipe li.on .pipe__dot{border-color:var(--fx-gold);background:var(--fx-gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--fx-gold) 18%,transparent)}
+.pipe h3{font-size:1.08rem;font-weight:700;margin-bottom:6px;transition:color .4s ease}
+.pipe li:not(.on) h3{color:var(--mut)}
+.pipe p{color:var(--mut);font-size:.97rem;line-height:1.5;max-width:28ch}
+html.no-pipe .pipe li .pipe__dot{border-color:var(--fx-gold);background:var(--fx-gold)}
+html.no-pipe .pipe li h3{color:var(--ink)}
+html.no-pipe .pipe{--fill:1}
+@media (max-width:760px){
+  .pipe{grid-template-columns:1fr;gap:22px;padding-left:36px}
+  .pipe::before,.pipe::after{top:9px;bottom:auto;left:9px;right:auto;width:2px;height:calc(100% - 60px)}
+  .pipe::after{transform-origin:50% 0;transform:scaleY(var(--fill))}
+  .pipe__dot{position:absolute;left:-36px;top:0;margin:0}
+  .pipe p{max-width:none}
+}
+
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-bottom:26px}
+.mailrow .mail{margin-bottom:0}
+.copymail{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-weight:600;font-size:.92rem;line-height:1;cursor:pointer;transition:border-color .25s ease,color .25s ease}
+.copymail:hover{border-color:var(--fx-gold)}
+.copymail:focus-visible{outline:2px solid var(--fx-gold);outline-offset:3px}
+.copymail.done{border-color:var(--fx-gold);color:var(--fx-gold)}
+
+.top{transition:transform .35s ease}
+.top.tuck{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.top{transition:none}}
