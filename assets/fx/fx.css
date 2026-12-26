@@ -30,3 +30,16 @@
 .top{transition:transform .3s ease}
 .top.tuck{transform:translateY(-100%)}
 @media (prefers-reduced-motion:reduce){.top{transition:none}}
+
+/* Skills strip under the hero: a slow, quiet scroll that pauses on hover */
+.mq{display:flex;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:28px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq__track{display:flex;flex:none;gap:0;list-style:none;margin:0;padding:0}
+.mq__track li{display:flex;align-items:center;white-space:nowrap;color:var(--mut);font-weight:600;font-size:.95rem;padding:0 0 0 44px}
+.mq__track li::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--fx-gold);margin-left:44px;opacity:.8}
+@media (prefers-reduced-motion:no-preference){
+  .mq__track{animation:mq 46s linear infinite}
+  .mq:hover .mq__track{animation-play-state:paused}
+  @keyframes mq{to{transform:translateX(-100%)}}
+}
+@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none}.mq__track{flex-wrap:wrap;justify-content:center;row-gap:8px}.mq__track[aria-hidden]{display:none}}
