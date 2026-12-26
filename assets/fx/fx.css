@@ -5,7 +5,7 @@
 :root[data-theme="dark"]{--fx-gold:#cfae6b}
 
 /* Portrait in the hero */
-.portrait{margin:0;justify-self:end;width:100%;max-width:320px}
+.portrait{margin:0;justify-self:end;width:100%;max-width:420px}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:18px;background:var(--hero);border:1px solid var(--line)}
 .portrait figcaption{margin-top:10px;font-size:.88rem;color:var(--mut)}
 @media (max-width:620px){
