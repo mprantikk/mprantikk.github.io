@@ -1,266 +1,42 @@
-/* Portfolio effects: hanging ID card, cursor ring, floating "let's talk" button.
-   Adapted from github.com/zzfahh/portfolio-effects by Jaman Mahi (MIT).
-*/
+/* Header that steps aside while scrolling down, and the copy-email button. */
 (function () {
-  "use strict";
-  var CONFIG = {
-    name: "Masud Parvej",
-    role: "Lead, Data Ops",
-    code: "ID · 2026 · MP-01",
-    photo: "assets/portrait.webp",
-    strapText: "LEAD, DATA OPS • MASUD PARVEJ • ",
-    collabLabel: "let’s talk",
-    collabLink: "#contact"
-  };
-  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var top = document.querySelector(".top");
+  var lastY = window.scrollY, ticking = false;
 
-  /* ================= 1. Hanging ID card ================= */
-  (function idCard() {
-    var stage = $("#idstage"); if (!stage) return;
-    var card = $(".idcard", stage), inner = $(".idcard__inner", stage), holo = $(".idcard__holo", stage),
-        strap = $("#strapPath"), pin = $("#strapPin"), hint = $(".idhint", stage);
-    $(".idcard__name", stage).textContent = CONFIG.name;
-    $(".idcard__role", stage).textContent = CONFIG.role;
-    $(".idcard__code", stage).textContent = CONFIG.code;
-    $("#strapText").textContent = Array(9).join(CONFIG.strapText);
-
-    var SEGMENTS = 12, GRAVITY = 0.55, DAMPING = 0.982, MAX_SPEED = 16, CLIP_GAP = 16, LIFT = 78;
-    var narrow = matchMedia("(max-width: 620px)");
-    var W, H, anchor, pts = [], cons = [], drag = null, hasDragged = false, settled = 0, running = false, visible = true;
-
-    function build() {
-      W = card.offsetWidth; H = card.offsetHeight;
-      LIFT = narrow.matches ? 4 : 78;
-      var sh = stage.clientHeight;
-      var restTop = Math.max(40, (sh - H) / 2 - 6);
-      var ropeLen = Math.max(60, restTop - CLIP_GAP + LIFT);
-      anchor = { x: stage.clientWidth * 0.5, y: -LIFT };
-      var segLen = ropeLen / SEGMENTS;
-      pts = []; cons = [];
-      var lift = reduceMotion ? 0 : ropeLen + H + 60, sway = reduceMotion ? 0 : 80;
-      for (var i = 0; i <= SEGMENTS; i++) {
-        var t = i / SEGMENTS, x = anchor.x + sway * t, y = anchor.y + i * segLen - lift * t;
-        pts.push({ x: x, y: y, px: x, py: y, w: i === 0 ? 0 : 1 });
-      }
-      var clip = pts[SEGMENTS], top = clip.y + CLIP_GAP, cx = clip.x + (reduceMotion ? 0 : 26);
-      [[cx - W / 2, top], [cx + W / 2, top], [cx + W / 2, top + H], [cx - W / 2, top + H]].forEach(function (c) {
-        pts.push({ x: c[0], y: c[1], px: c[0], py: c[1], w: 0.35 });
-      });
-      var TL = SEGMENTS + 1, TR = SEGMENTS + 2, BR = SEGMENTS + 3, BL = SEGMENTS + 4;
-      for (var k = 0; k < SEGMENTS; k++) cons.push({ a: k, b: k + 1, len: segLen, stretchOnly: true });
-      var d = Math.hypot(W / 2, CLIP_GAP), diag = Math.hypot(W, H);
-      cons.push({ a: SEGMENTS, b: TL, len: d }, { a: SEGMENTS, b: TR, len: d },
-        { a: TL, b: TR, len: W }, { a: TR, b: BR, len: H }, { a: BR, b: BL, len: W }, { a: BL, b: TL, len: H },
-        { a: TL, b: BR, len: diag }, { a: TR, b: BL, len: diag });
-      card.classList.add("ready");
-      settled = 0;
+  function onScroll() {
+    var y = window.scrollY;
+    if (top) {
+      var inNav = top.contains(document.activeElement);
+      if (y > 140 && y > lastY + 4 && !inNav) top.classList.add("tuck");
+      else if (y < lastY - 4 || y <= 140) top.classList.remove("tuck");
     }
-    function corners() { return pts.slice(SEGMENTS + 1, SEGMENTS + 5); }
-    function solve() {
-      for (var i = 0; i < cons.length; i++) {
-        var c = cons[i], A = pts[c.a], B = pts[c.b];
-        var dx = B.x - A.x, dy = B.y - A.y, dist = Math.hypot(dx, dy) || 0.0001;
-        if (c.stretchOnly && dist <= c.len) continue;
-        var diff = (dist - c.len) / dist, wsum = A.w + B.w;
-        if (!wsum) continue;
-        A.x += dx * diff * (A.w / wsum); A.y += dy * diff * (A.w / wsum);
-        B.x -= dx * diff * (B.w / wsum); B.y -= dy * diff * (B.w / wsum);
-      }
-    }
-    function bilinear(u, v) {
-      var c = corners(), a = c[0], b = c[1], cc = c[2], d = c[3];
-      return {
-        x: (1-u)*(1-v)*a.x + u*(1-v)*b.x + u*v*cc.x + (1-u)*v*d.x,
-        y: (1-u)*(1-v)*a.y + u*(1-v)*b.y + u*v*cc.y + (1-u)*v*d.y,
-        w: [(1-u)*(1-v), u*(1-v), u*v, (1-u)*v]
-      };
-    }
-    function step() {
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i]; if (!p.w) continue;
-        var vx = clamp((p.x - p.px) * DAMPING, -MAX_SPEED, MAX_SPEED);
-        var vy = clamp((p.y - p.py) * DAMPING, -MAX_SPEED, MAX_SPEED);
-        p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + GRAVITY;
-      }
-      if (drag) {
-        var g = bilinear(drag.u, drag.v), dx = drag.x - g.x, dy = drag.y - g.y;
-        corners().forEach(function (p, i) { var k = g.w[i] * 1.6; p.x += dx * k; p.y += dy * k; p.px = lerp(p.px, p.x, 0.25); p.py = lerp(p.py, p.y, 0.25); });
-      }
-      for (var n = 0; n < 14; n++) solve();
-    }
-    function render() {
-      var c = corners(), TL = c[0], TR = c[1], BR = c[2], BL = c[3];
-      var ax = (TR.x - TL.x) / W, ay = (TR.y - TL.y) / W, bx = (BL.x - TL.x) / H, by = (BL.y - TL.y) / H;
-      card.style.transform = "matrix(" + ax + "," + ay + "," + bx + "," + by + "," + TL.x + "," + TL.y + ")";
-      var cxv = (TL.x - TL.px + TR.x - TR.px) / 2, cyv = (TL.y - TL.py + BL.y - BL.py) / 2;
-      var ry = clamp(cxv * 2.2, -40, 40), rx = clamp(-cyv * 1.2, -25, 25);
-      inner.style.transform = "perspective(900px) rotateY(" + ry + "deg) rotateX(" + rx + "deg)";
-      holo.style.setProperty("--gx", (50 + ry * 1.5 + Math.atan2(ay, ax) * 60) + "%");
-      holo.style.setProperty("--gy", (50 + rx * 1.5) + "%");
-      var d = "M " + pts[0].x + " " + (pts[0].y - (LIFT < 10 ? 0 : 60)) + " L " + pts[0].x + " " + pts[0].y;
-      for (var i = 1; i < SEGMENTS; i++) d += " Q " + pts[i].x + " " + pts[i].y + " " + (pts[i].x + pts[i+1].x) / 2 + " " + (pts[i].y + pts[i+1].y) / 2;
-      d += " L " + pts[SEGMENTS].x + " " + (pts[SEGMENTS].y + 6);
-      strap.setAttribute("d", d);
-      if (pin) { pin.setAttribute("cx", pts[0].x); pin.setAttribute("cy", pts[0].y + 2); pin.setAttribute("r", LIFT < 10 ? 7 : 0); }
-      var moving = Math.abs(cxv) + Math.abs(cyv);
-      settled = moving < 0.15 && !drag ? settled + 1 : 0;
-      if (!hasDragged) {
-        hint.style.left = ((BR.x + BL.x) / 2) + "px"; hint.style.top = (Math.max(BR.y, BL.y) + 18) + "px";
-        hint.classList.toggle("show", settled > 30);
-      }
-    }
-    function loop() {
-      step(); render();
-      if ((settled > 90 && !drag) || !visible) { running = false; return; }
-      requestAnimationFrame(loop);
-    }
-    function wake() { settled = 0; if (!running) { running = true; requestAnimationFrame(loop); } }
-
-    function local(e) { var r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-    card.addEventListener("pointerdown", function (e) {
-      e.preventDefault();
-      var p = local(e), c = corners(), TL = c[0], TR = c[1], BL = c[3];
-      var ux = TR.x - TL.x, uy = TR.y - TL.y, vx = BL.x - TL.x, vy = BL.y - TL.y, rx = p.x - TL.x, ry = p.y - TL.y;
-      drag = { u: clamp((rx * ux + ry * uy) / (W * W), 0, 1), v: clamp((rx * vx + ry * vy) / (H * H), 0, 1), x: p.x, y: p.y };
-      card.classList.add("dragging"); card.setPointerCapture(e.pointerId);
-      if (!hasDragged) { hasDragged = true; hint.classList.remove("show"); }
-      wake();
-    });
-    card.addEventListener("pointermove", function (e) { if (drag) { var p = local(e); drag.x = p.x; drag.y = p.y; } });
-    function release() {
-      if (!drag) return;
-      drag = null; card.classList.remove("dragging");
-      pts.forEach(function (p) { p.px = lerp(p.px, p.x, 0.6); p.py = lerp(p.py, p.y, 0.6); });
-      wake();
-    }
-    card.addEventListener("pointerup", release);
-    card.addEventListener("pointercancel", release);
-    addEventListener("resize", function () {
-      if (!anchor) return;
-      var nw = card.offsetWidth;
-      if (nw !== W) { build(); render(); wake(); return; }
-      var nx = stage.clientWidth * 0.5, dx = nx - anchor.x;
-      pts.forEach(function (p) { p.x += dx; p.px += dx; }); anchor.x = nx; pts[0].x = pts[0].px = nx; wake();
-    });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) wake(); }).observe(stage);
-    }
-    var img = $(".idcard__photo img", stage);
-    function start() { build(); render(); wake(); }
-    if (img.complete) start(); else { img.addEventListener("load", start); img.addEventListener("error", start); }
-  })();
-
-  /* ================= 2. Cursor follower ring ================= */
-  (function cursor() {
-    if (!finePointer || reduceMotion) return;
-    var el = document.createElement("div");
-    el.className = "cur"; el.setAttribute("aria-hidden", "true");
-    el.innerHTML = '<i class="cur__halo"></i><i class="cur__ring"></i><i class="cur__dot"></i>';
-    document.body.appendChild(el);
-    var dot = $(".cur__dot", el), ring = $(".cur__ring", el), halo = $(".cur__halo", el);
-    var mx = -100, my = -100, rx = mx, ry = my, hx = mx, hy = my, raf = 0, idle = 0;
-    var HOT = "a,button,[role=button],input,select,textarea,label,summary,.idcard,video";
-    function tick() {
-      rx = lerp(rx, mx, 0.2); ry = lerp(ry, my, 0.2); hx = lerp(hx, mx, 0.12); hy = lerp(hy, my, 0.12);
-      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
-      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
-      halo.style.transform = "translate3d(" + hx + "px," + hy + "px,0)";
-      idle = Math.abs(hx - mx) + Math.abs(hy - my) < 0.3 ? idle + 1 : 0;
-      raf = idle > 20 ? 0 : requestAnimationFrame(tick);
-    }
-    addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      mx = e.clientX; my = e.clientY; el.classList.add("on");
-      var t = e.target;
-      el.classList.toggle("hot", !!(t && t.closest && t.closest(HOT)));
-      idle = 0; if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", function () { el.classList.remove("on"); });
-    var mo = new MutationObserver(function () { el.classList.toggle("hide", document.documentElement.classList.contains("no-cursor-fx")); });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  })();
-
-  /* ================= 3. Floating "let's talk" button ================= */
-  (function collab() {
-    var hit = document.createElement("a");
-    hit.className = "talk"; hit.href = CONFIG.collabLink;
-    hit.setAttribute("aria-label", "Let's talk: go to contact details");
-    hit.innerHTML = '<span class="talk__dot" aria-hidden="true"></span><span class="talk__t">Let’s talk</span>' +
-      '<svg class="talk__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    document.body.appendChild(hit);
-    var root = document.documentElement;
-
-    // show after the hero, hide once the contact section is on screen
-    var hero = document.querySelector(".hero"), contact = document.getElementById("contact");
-    if ("IntersectionObserver" in window) {
-      if (hero) new IntersectionObserver(function (en) { root.classList.toggle("past-hero", !en[0].isIntersecting); }).observe(hero);
-      else root.classList.add("past-hero");
-      if (contact) new IntersectionObserver(function (en) { root.classList.toggle("near-contact", en[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }).observe(contact);
-    } else root.classList.add("past-hero");
-
-    // gentle magnetic pull on computers
-    if (!finePointer || reduceMotion) return;
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    function loop() {
-      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
-      hit.style.setProperty("--mx", cx.toFixed(2) + "px"); hit.style.setProperty("--my", cy.toFixed(2) + "px");
-      raf = (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) ? requestAnimationFrame(loop) : 0;
-    }
-    addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      var r = hit.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      var d = Math.hypot(dx, dy), R = 120;
-      if (d < R) { var k = (1 - d / R) * 0.35; tx = dx * k; ty = dy * k; } else { tx = 0; ty = 0; }
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-  })();
-})();
-
-/* Gentle extras: scroll progress, tucking header, pipeline steps, copy email */
-(function(){
-  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var bar=document.querySelector(".sprog i"),top=document.querySelector(".top");
-  var lastY=window.scrollY,ticking=false;
-  function onScroll(){
-    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
-    if(bar)bar.style.transform="scaleX("+(h>0?Math.min(1,y/h):0)+")";
-    if(top){
-      var inNav=top.contains(document.activeElement);
-      if(y>140&&y>lastY+4&&!inNav)top.classList.add("tuck");
-      else if(y<lastY-4||y<=140)top.classList.remove("tuck");
-    }
-    lastY=y;ticking=false;
+    lastY = y;
+    ticking = false;
   }
-  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-  addEventListener("resize",onScroll);
-  if(top)top.addEventListener("focusin",function(){top.classList.remove("tuck")});
-  onScroll();
+  addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  if (top) top.addEventListener("focusin", function () { top.classList.remove("tuck"); });
 
-  var pipe=document.querySelector(".pipe");
-  if(pipe){
-    var steps=[].slice.call(pipe.children);
-    if(reduce||!("IntersectionObserver" in window)){document.documentElement.classList.add("no-pipe");steps.forEach(function(s){s.classList.add("on")})}
-    else{
-      var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}});
-        var n=steps.filter(function(s){return s.classList.contains("on")}).length;
-        pipe.style.setProperty("--fill",n<=1?0:(n-1)/(steps.length-1));
-      },{rootMargin:"0px 0px -22% 0px",threshold:.6});
-      steps.forEach(function(s){io.observe(s)});
-    }
-  }
-
-  document.querySelectorAll(".copymail").forEach(function(b){
-    var t=b.querySelector(".copymail__t"),txt=b.getAttribute("data-copy"),timer;
-    b.addEventListener("click",function(){
-      function ok(){b.classList.add("done");t.textContent="Copied";clearTimeout(timer);timer=setTimeout(function(){b.classList.remove("done");t.textContent="Copy email"},2000)}
-      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();
-      function fallback(){var a=document.createElement("textarea");a.value=txt;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+  document.querySelectorAll(".copymail").forEach(function (b) {
+    var t = b.querySelector(".copymail__t"), txt = b.getAttribute("data-copy"), timer;
+    b.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      function ok() {
+        b.classList.add("done");
+        t.textContent = "Copied";
+        clearTimeout(timer);
+        timer = setTimeout(function () { b.classList.remove("done"); t.textContent = "Copy email"; }, 2000);
+      }
+      function fallback() {
+        var a = document.createElement("textarea");
+        a.value = txt; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select();
+        try { document.execCommand("copy"); ok(); } catch (e) { /* nothing to do */ }
+        a.remove();
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, fallback);
+      else fallback();
     });
-    b.setAttribute("aria-live","polite");
   });
 })();
