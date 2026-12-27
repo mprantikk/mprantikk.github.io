@@ -153,6 +153,8 @@ section.sec{padding:56px 0;border-top:1px solid var(--line)}
 .key i{width:10px;height:10px;border-radius:3px;flex:none}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .games span{border:1px solid var(--line);border-radius:10px;padding:10px 6px;font-size:.86rem;font-weight:600;text-align:center;white-space:nowrap}
+.games span.new{border-color:var(--gold-mark);position:relative}
+.games span.new::after{content:"New";position:absolute;top:-8px;right:6px;font-size:.62rem;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--gold-mark);color:#0d1b2a}
 .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .figs b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .figs span{font-size:.82rem;color:var(--mut)}
@@ -429,9 +431,10 @@ footer{color:var(--mut);font-size:.9rem;padding:22px 0 40px}
 <article class="feat"><div>
 <h3>Masud Gaming Hub</h3>
 <p>A multiplayer game portal that runs as one static page. Friends join from a shared link and play peer-to-peer in the browser, with no server, database or sign-up. Robots can fill empty seats.</p>
-<p class="stack">JavaScript, WebRTC (PeerJS), GitHub Pages, Node tests</p>
+<p>New: a car race. Drive a Toyota Axio Hybrid on Dhaka Expressway, Hatirjheel at night or Marine Drive at sunset, against up to three friends or robot drivers.</p>
+<p class="stack">JavaScript, Canvas, WebRTC (PeerJS), GitHub Pages, Node tests</p>
 <div class="acts"><a class="btn" href="https://mprantikk.github.io/masud-gaming-hub/" target="_blank" rel="noopener">Play now</a><a class="btn ghost" href="https://github.com/mprantikk/masud-gaming-hub" target="_blank" rel="noopener">Source code</a></div>
-</div><div class="viz"><p class="cap">Games you can play</p><div class="games"><span>Ludo</span><span>Chess</span><span>Twenty-Nine</span><span>Business</span></div></div></article>
+</div><div class="viz"><p class="cap">Games you can play</p><div class="games"><span class="new">Car Race</span><span>Table Tennis</span><span>Ludo</span><span>Chess</span><span>Twenty-Nine</span><span>Monopoly</span></div></div></article>
 
 <h3 class="sub-h">Dashboards and reports</h3>
 <p class="sub-p">A few of the views these projects produce.</p>
