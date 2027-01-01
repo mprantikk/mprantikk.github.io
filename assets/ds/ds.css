@@ -1,0 +1,198 @@
+/* ============================================================================
+   Design system v2 — loaded after the page styles and fx.css, so it wins.
+   1. Visual hierarchy: a proof band of the key numbers right under the hero
+   2. 8-point grid: every gap, padding and margin is a multiple of 8 (4 = half)
+   3. Type scale: four sizes only (display, title, body, small)
+   4. Layered glass: translucent cards with blur, highlight edge, soft depth
+   5. Ambient light: slow, soft colour fields behind everything
+   ========================================================================== */
+
+:root{
+  /* 8-point spacing */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;--s10:80px;--sh:4px;
+  /* four-step type scale */
+  --t-display:clamp(2.5rem,4.6vw,3.75rem);
+  --t-title:1.5rem;
+  --t-body:1.0625rem;
+  --t-small:.875rem;
+  /* glass */
+  --glass-bg:rgba(255,255,255,.62);
+  --glass-bg-strong:rgba(255,255,255,.78);
+  --glass-edge:rgba(255,255,255,.9);
+  --glass-line:rgba(20,33,61,.08);
+  --glass-shadow:0 1px 2px rgba(20,33,61,.04),0 8px 24px rgba(20,33,61,.06),0 24px 64px rgba(20,33,61,.06);
+  /* ambient light */
+  --amb-1:rgba(47,91,234,.22);
+  --amb-2:rgba(184,146,74,.20);
+  --amb-3:rgba(116,94,242,.16);
+}
+:root[data-theme="dark"]{
+  --glass-bg:rgba(20,32,58,.52);
+  --glass-bg-strong:rgba(20,32,58,.72);
+  --glass-edge:rgba(255,255,255,.10);
+  --glass-line:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25),0 24px 64px rgba(0,0,0,.3);
+  --amb-1:rgba(91,123,255,.22);
+  --amb-2:rgba(207,174,107,.14);
+  --amb-3:rgba(130,104,255,.18);
+}
+
+/* ---------- 5. Ambient light ---------- */
+body{position:relative;isolation:isolate;background:var(--paper)}
+body::before{
+  content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 8%,var(--amb-1),transparent 70%),
+    radial-gradient(34vmax 34vmax at 92% 22%,var(--amb-2),transparent 70%),
+    radial-gradient(44vmax 44vmax at 70% 92%,var(--amb-3),transparent 70%);
+  filter:blur(8px);
+}
+@media (prefers-reduced-motion:no-preference){
+  body::before{animation:ambient 36s ease-in-out infinite alternate}
+  @keyframes ambient{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(2vmax,-1.5vmax,0) scale(1.04)}
+    100%{transform:translate3d(-2vmax,1.5vmax,0) scale(1.02)}
+  }
+}
+/* sections sit on the light, not on an opaque slab */
+section.sec,.contact,.lead{background:transparent}
+
+/* ---------- 4. Layered glass ---------- */
+.g,
+.strip .card,.viz,.award,.q,.cmp,.lead-form,.proof .tile,.shot img{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 var(--glass-edge),var(--glass-shadow);
+}
+.top{background:var(--glass-bg-strong);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid var(--glass-line)}
+.lead-form input,.lead-form select,.lead-form textarea{background:var(--glass-bg-strong);border-color:var(--glass-line)}
+.games span{background:var(--glass-bg);border-color:var(--glass-line)}
+.shot img{background:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .strip .card,.viz,.award,.q,.cmp,.proof .tile{transition:transform .25s ease,box-shadow .25s ease}
+  .q:hover,.proof .tile:hover,.viz:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--glass-edge),0 2px 4px rgba(20,33,61,.05),0 16px 40px rgba(20,33,61,.10)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .strip .card,.viz,.award,.q,.cmp,.lead-form,.proof .tile{background:var(--panel)}
+}
+
+/* ---------- 1. Visual hierarchy: proof band ---------- */
+.proof{padding:0 0 var(--s6)}
+.proof ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+.proof .tile{border-radius:var(--s3);padding:var(--s3)}
+.proof b{display:block;font-size:var(--t-display);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:var(--s1)}
+.proof b small{font-size:var(--t-title);font-weight:700;letter-spacing:-.01em;margin-left:2px}
+.proof span{display:block;font-size:var(--t-small);color:var(--mut);line-height:1.45}
+.proof .tile:first-child b{color:var(--blue)}
+@media (max-width:880px){.proof ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.proof .tile{padding:var(--s2)}}
+
+/* ---------- 3. Type scale: four sizes ---------- */
+body{font-size:var(--t-body)}
+.hero h1,.mail,.k-big .num{font-size:var(--t-display)}
+.sec h2,.figs b,.paper-t,.cs-t,.hero .intro{font-size:var(--t-title)}
+.hero .intro{line-height:1.45}
+.sec h3,.strip h2,.steps h4,.award p b,.hrs .val,.b-val b,.btn,.lead-form input,.lead-form select,.lead-form textarea,.k-big,.q blockquote p,.top nav a,.mq__track li{font-size:var(--t-body)}
+.sec h2 small,.job .when,.feat .stack,.feat .acts .btn,.promo figcaption,.viz .cap,.key,.games span,.games span.new::after,
+.figs span,.plist .st,.day,.award p,.lead-form label,.lead-msg,footer,.shot figcaption,.q figcaption,.q .tag,.q figcaption b,
+.cs-org,.k-label,.b-val small,.k-foot,.avail,.portrait figcaption,.copymail,.lead-foot small{font-size:var(--t-small)}
+.games span.new::after{line-height:1.2}
+@media (max-width:620px){.top nav a{font-size:var(--t-small)}.k-big .num{font-size:var(--t-display)}.hero .intro{font-size:var(--t-body);line-height:1.6}}
+@media (max-width:359px){.top nav a{font-size:var(--t-small)}}
+
+/* ---------- 2. 8-point grid ---------- */
+.wrap{padding:0 var(--s4)}
+.top .wrap{gap:var(--s3);height:64px}
+.top nav{gap:var(--s3)}
+.hero{padding:var(--s8) 0 var(--s6)}
+.hero .wrap{gap:var(--s8)}
+.hero h1{margin-bottom:var(--s3)}
+.hero .intro{margin-bottom:var(--s2)}
+.hero .meta{margin-bottom:var(--s4)}
+.acts{gap:var(--s2)}
+.btn{padding:12px var(--s3);gap:var(--s1)}
+.avail{gap:var(--s1);margin-bottom:var(--s2)}
+.mq{padding:var(--s2) 0}
+.strip{padding:var(--s2) 0 var(--s6)}
+.strip .card{border-radius:var(--s3);padding:var(--s4)}
+.kpi{gap:var(--s3);margin-bottom:var(--s3)}
+.bars{gap:var(--s2)}
+.bar-row{gap:var(--s2)}
+.k-foot{margin-top:var(--s3)}
+section.sec{padding:var(--s8) 0}
+.sec .wrap{gap:var(--s6)}
+.sec h2 small{margin-top:var(--s1)}
+.job{gap:var(--s3);padding:var(--s3) 0}
+.job .org{margin-bottom:var(--s1)}
+.job ul{gap:var(--s1)}
+.job li{padding-left:var(--s3)}
+.award{margin-top:var(--s4);gap:var(--s3);border-radius:var(--s3);padding:var(--s2)}
+.award img{border-radius:var(--s2)}
+.award p{padding-right:var(--s2)}
+.feat{gap:var(--s4);padding:var(--s4) 0}
+.feat p{margin:var(--s1) 0}
+.feat .stack{margin-bottom:var(--s2)}
+.feat .acts .btn{padding:var(--s1) var(--s2)}
+.promo video{border-radius:var(--s2)}
+.promo figcaption{margin-top:var(--s1)}
+.viz{border-radius:var(--s2);padding:var(--s3)}
+.viz .cap{margin-bottom:var(--s1)}
+.games{gap:var(--s1)}
+.games span{border-radius:12px;padding:var(--s1)}
+.figs{gap:var(--s1)}
+.sub-h{margin:var(--s5) 0 var(--s1)}
+.sub-p{margin-bottom:var(--s2)}
+.plist li{gap:var(--s2);padding:var(--s2) 0}
+.dims{gap:var(--s2) var(--s4);margin:var(--s3) 0}
+.paper-t{margin-bottom:var(--s2)}
+.tk{gap:var(--s2)}
+.tk div{gap:var(--s2)}
+.two{gap:var(--s5)}
+.two ul{gap:var(--s1);margin-top:var(--s2)}
+.cs-t{margin-bottom:var(--s3)}
+.steps{gap:var(--s3);margin-bottom:var(--s4)}
+.steps li{padding-left:var(--s2)}
+.shot img{border-radius:var(--s2)}
+.shot figcaption{margin-top:var(--s2)}
+.gallery{gap:var(--s4) var(--s3)}
+.quotes{gap:var(--s3)}
+.q,.quotes .q{border-radius:var(--s3);padding:var(--s3);gap:var(--s2)}
+.q figcaption{gap:var(--s2);padding-top:var(--s2)}
+.cs-2{margin-top:var(--s6);padding-top:var(--s5)}
+.cmp{gap:var(--s1);border-radius:var(--s2);padding:var(--s3)}
+.cmp>div{gap:var(--s2)}
+.contact{padding:var(--s8) 0}
+.mail{margin-bottom:var(--s4)}
+.mailrow{gap:var(--s2) var(--s3);margin-bottom:var(--s4)}
+.links{gap:var(--s2) var(--s4)}
+.lead{padding:var(--s8) 0}
+.lead h2{margin-bottom:var(--s3)}
+.lead-grid{gap:var(--s5)}
+.lead-why p{margin-bottom:var(--s2)}
+.lead-why ul{gap:var(--s1);margin-top:var(--s1)}
+.lead-why li{padding-left:var(--s3)}
+.lead-form{border-radius:var(--s3);padding:var(--s4);gap:var(--s2)}
+.lead-form label{margin-bottom:var(--s1)}
+.lead-form input,.lead-form select,.lead-form textarea{border-radius:12px;padding:12px var(--s2)}
+.lead-msg{border-radius:12px;padding:12px var(--s2)}
+.lead-foot{gap:var(--s2)}
+footer{padding:var(--s3) 0 var(--s5)}
+.foot{gap:var(--s2)}
+@media (max-width:880px){
+  .hero{padding-top:var(--s6)}
+  .hero .wrap{gap:var(--s4)}
+  .sec .wrap{gap:var(--s3)}
+}
+@media (max-width:620px){
+  .wrap{padding:0 var(--s3)}
+  .hero .wrap{gap:var(--s4)}
+  .top .wrap{gap:var(--s1) var(--s3);padding-top:var(--s2);padding-bottom:var(--s1);height:auto}
+  .top nav{gap:var(--s2)}
+  .job{gap:var(--sh)}
+  .strip .card{padding:var(--s3) var(--s2)}
+  .lead-form{padding:var(--s3)}
+  .proof{padding-bottom:var(--s5)}
+}
