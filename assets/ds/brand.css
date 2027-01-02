@@ -1,21 +1,13 @@
-/* Brand layer: two fonts + 60-30-10 colour rule.
-   60% ivory background · 30% navy (text, nav, footer) · 10% gold (buttons, key highlights). */
+/* Brand layer: two fonts + the 60-30-10 colour rule. */
 @font-face{font-family:"Fraunces";src:url(../fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Manrope";src:url(../fonts/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Manrope";src:url(../fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Manrope";src:url(../fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 
-:root{
-  --ivory:#F8F3E8;--navy:#14213D;--gold:#B8924A;
-  --paper:var(--ivory);--ink:var(--navy);--mut:#4A5470;--line:#E3DACA;--panel:#FCFAF4;
-  --blue:var(--gold);--sun:var(--gold);--hero:#EFE6D4;--hero-ink:var(--ivory);
-  --fill:#DDD5C4;--fill2:#8A90A2;--glass:rgba(248,243,232,.9);--gold-mark:var(--gold);
-}
-:root[data-theme="dark"]{
-  --paper:var(--navy);--ink:var(--ivory);--mut:#C9C2B3;--line:#2B3B60;--panel:#1A2A4B;
-  --blue:#C9A24A;--sun:#C9A24A;--hero:#22335A;
-  --fill:#2B3B60;--fill2:#6E7893;--glass:rgba(20,33,61,.9);--gold-mark:#C9A24A;
-}
+/* Colours stay the original palette (--paper, --ink, --blue, --sun).
+   Only the 60-30-10 rule is added: 60% --paper background, 30% --ink for text,
+   nav and footer, 10% --blue accent for buttons and key highlights. */
+:root{--navy:#14213d;--on-navy:#f5f7fa}
 
 /* fonts: serif headings, sans body */
 body{font-family:"Manrope",system-ui,sans-serif}
@@ -26,25 +18,20 @@ h1,h2,h3,h4,.mail,.proof .tile b{font-family:"Fraunces",Georgia,serif;font-weigh
 .top{background:var(--navy);border-bottom-color:var(--navy)}
 .top .hdr-logo.hl-light{display:none}
 .top .hdr-logo.hl-dark{display:block}
-.top nav a{color:rgba(248,243,232,.78)}
-.top nav a:hover{color:var(--ivory)}
-.top .theme-toggle{background:transparent;color:var(--ivory);border-color:rgba(248,243,232,.3)}
-footer{background:var(--navy);color:rgba(248,243,232,.78)}
-footer .foot-brand{color:var(--ivory)}
+.top nav a{color:rgba(245,247,250,.78)}
+.top nav a:hover{color:var(--on-navy)}
+.top .theme-toggle{background:transparent;color:var(--on-navy);border-color:rgba(245,247,250,.3)}
+footer{background:var(--navy);color:rgba(245,247,250,.78)}
+footer .foot-brand{color:var(--on-navy)}
 footer .foot-logo.fl-light{display:none}
 footer .foot-logo.fl-dark{display:block}
-footer a{color:var(--ivory)}
+footer a{color:var(--on-navy)}
 
-/* 10%: gold buttons; ghost buttons stay navy outline */
-.btn{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+/* 10%: accent-blue buttons; ghost buttons stay navy outline */
+.btn{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
-/* text hovers stay navy (gold text on ivory is too faint), gold only underlines */
-.plist a:hover,.mail:hover,.q figcaption b a:hover{color:var(--ink)}
-.plist a:hover{text-decoration-color:var(--gold)}
-.split i:nth-child(2){background:var(--ink)}
-.promo video{background:var(--navy)}
-.games span.new::after{color:var(--navy)}
-.lead-msg.ok{background:rgba(184,146,74,.12);border-color:rgba(184,146,74,.5)}
+:root[data-theme="dark"] .btn:not(.ghost){color:var(--paper)}
+:root[data-theme="dark"] .top,:root[data-theme="dark"] footer{background:#0a1222}
 button,input,select,textarea{font-family:inherit}

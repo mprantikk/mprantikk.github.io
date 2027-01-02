@@ -16,25 +16,25 @@
   --t-body:1.0625rem;
   --t-small:.875rem;
   /* glass */
-  --glass-bg:rgba(252,250,244,.66);
-  --glass-bg-strong:rgba(252,250,244,.8);
-  --glass-edge:rgba(252,250,244,.92);
+  --glass-bg:rgba(255,255,255,.62);
+  --glass-bg-strong:rgba(255,255,255,.78);
+  --glass-edge:rgba(255,255,255,.9);
   --glass-line:rgba(20,33,61,.08);
   --glass-shadow:0 1px 2px rgba(20,33,61,.04),0 8px 24px rgba(20,33,61,.06),0 24px 64px rgba(20,33,61,.06);
   /* ambient light */
-  --amb-1:rgba(201,162,74,.22);
+  --amb-1:rgba(47,91,234,.28);
   --amb-2:rgba(184,146,74,.26);
-  --amb-3:rgba(20,33,61,.10);
+  --amb-3:rgba(116,94,242,.22);
 }
 :root[data-theme="dark"]{
-  --glass-bg:rgba(20,33,61,.52);
-  --glass-bg-strong:rgba(20,33,61,.72);
+  --glass-bg:rgba(20,32,58,.52);
+  --glass-bg-strong:rgba(20,32,58,.72);
   --glass-edge:rgba(255,255,255,.10);
   --glass-line:rgba(255,255,255,.08);
   --glass-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25),0 24px 64px rgba(0,0,0,.3);
-  --amb-1:rgba(201,162,74,.16);
+  --amb-1:rgba(91,123,255,.22);
   --amb-2:rgba(207,174,107,.14);
-  --amb-3:rgba(248,243,232,.06);
+  --amb-3:rgba(130,104,255,.18);
 }
 
 /* ---------- 5. Ambient light ---------- */
