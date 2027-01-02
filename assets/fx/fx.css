@@ -15,8 +15,8 @@
 
 /* "Open to new roles" note above the headline */
 .avail{display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;color:var(--mut);font-size:.95rem;font-weight:600}
-.avail i{width:8px;height:8px;border-radius:50%;background:#2f9e7a;flex:none}
-:root[data-theme="dark"] .avail i{background:#7be0c3}
+.avail i{width:8px;height:8px;border-radius:50%;background:#B8924A;flex:none}
+:root[data-theme="dark"] .avail i{background:#C9A24A}
 
 /* Email address with a copy button */
 .mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-bottom:26px}
