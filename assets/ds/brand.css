@@ -4,10 +4,27 @@
 @font-face{font-family:"Manrope";src:url(../fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Manrope";src:url(../fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 
-/* Colours stay the original palette (--paper, --ink, --blue, --sun).
-   Only the 60-30-10 rule is added: 60% --paper background, 30% --ink for text,
-   nav and footer, 10% --blue accent for buttons and key highlights. */
-:root{--navy:#14213d;--on-navy:#f5f7fa}
+/* Palette (3 colours), 60-30-10:
+   60% Ghost White #FEFFFA background · 30% Cool Gray #404147 text, nav, footer
+   · 10% Freezing Blue #054861 buttons and key highlights. Other values are tints. */
+:root{
+  --ghost:#FEFFFA;--cool:#404147;--freeze:#054861;
+  --navy:var(--cool);--on-navy:var(--ghost);
+  --paper:var(--ghost);--panel:#F6F7F2;--ink:var(--cool);--mut:#6B6C72;--line:#E4E5E0;
+  --blue:var(--freeze);--sun:var(--freeze);--hero:#E6EEF1;--hero-ink:var(--ghost);
+  --fill:#E4E5E0;--fill2:#8FA9B4;--glass:rgba(254,255,250,.9);
+  --glass-bg:rgba(254,255,250,.62);--glass-bg-strong:rgba(254,255,250,.8);
+  --amb-1:rgba(5,72,97,.16);--amb-2:rgba(5,72,97,.07);--amb-3:rgba(64,65,71,.07);
+}
+:root[data-theme="dark"]{
+  --navy:#35363B;
+  --paper:var(--cool);--panel:#4A4B51;--ink:var(--ghost);--mut:#C8C9C4;--line:#55565C;
+  --blue:#7FB3C7;--sun:#7FB3C7;--hero:#4A4B51;
+  --fill:#55565C;--fill2:#7FB3C7;--glass:rgba(64,65,71,.9);
+  --glass-bg:rgba(64,65,71,.55);--glass-bg-strong:rgba(64,65,71,.75);
+  --amb-1:rgba(127,179,199,.14);--amb-2:rgba(5,72,97,.18);--amb-3:rgba(254,255,250,.04);
+}
+.avail i{background:var(--blue)}
 
 /* fonts: serif headings, sans body */
 body{font-family:"Manrope",system-ui,sans-serif}
@@ -18,20 +35,19 @@ h1,h2,h3,h4,.mail,.proof .tile b{font-family:"Fraunces",Georgia,serif;font-weigh
 .top{background:var(--navy);border-bottom-color:var(--navy)}
 .top .hdr-logo.hl-light{display:none}
 .top .hdr-logo.hl-dark{display:block}
-.top nav a{color:rgba(245,247,250,.78)}
+.top nav a{color:rgba(254,255,250,.78)}
 .top nav a:hover{color:var(--on-navy)}
-.top .theme-toggle{background:transparent;color:var(--on-navy);border-color:rgba(245,247,250,.3)}
-footer{background:var(--navy);color:rgba(245,247,250,.78)}
+.top .theme-toggle{background:transparent;color:var(--on-navy);border-color:rgba(254,255,250,.3)}
+footer{background:var(--navy);color:rgba(254,255,250,.78)}
 footer .foot-brand{color:var(--on-navy)}
 footer .foot-logo.fl-light{display:none}
 footer .foot-logo.fl-dark{display:block}
 footer a{color:var(--on-navy)}
 
 /* 10%: accent-blue buttons; ghost buttons stay navy outline */
-.btn{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn{background:var(--blue);border-color:var(--blue);color:var(--ghost)}
 .btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 :root[data-theme="dark"] .btn:not(.ghost){color:var(--paper)}
-:root[data-theme="dark"] .top,:root[data-theme="dark"] footer{background:#0a1222}
 button,input,select,textarea{font-family:inherit}
